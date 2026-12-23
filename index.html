@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rover CUCHUCO 1</title>
+<meta name="claude:search" content="Modelo 3D interactivo del rover CUCHUCO 1, un CanSat estudiantil que cae con un huevo y luego rueda. Se gira, se abre, se corta y se separa en piezas; al tocar una pieza sale su material, cómo se hace y cuánto cuesta. Incluye pasos de construcción, lista de compras en pesos colombianos y videos. Visor blanco con panel lateral verde, amarillo y azul.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131613);--ink:light-dark(#151815,#eef1ec);--mut:light-dark(#535b53,#aeb8ad);--line:light-dark(#d9ded6,#333a33);--soft:light-dark(#f1f4ee,#1d221d);--stage1:light-dark(#fbfbf9,#343a35);--stage2:light-dark(#d3d9d1,#171a17);--g:light-dark(#2f7a29,#6cc264);--gf:#2f7a29;--y:#feda00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:32px;margin-bottom:10px}h3{font-size:22px}
+p{margin:0 0 12px;max-width:66ch}a{color:var(--g)}
+button{font:600 15px Barlow,system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #003099;outline-offset:2px;box-shadow:0 0 0 5px #fff}
+.app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);height:100vh;height:100dvh}
+.stage{position:relative;background:radial-gradient(circle at 50% 42%,var(--stage1),var(--stage2));overflow:hidden}
+#gl{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.top{position:absolute;left:20px;top:16px;pointer-events:none;max-width:60%}
+.top p{color:var(--mut);margin:4px 0 0;font-size:15px}
+.modes{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;max-width:calc(100% - 20px)}
+.modes button{padding:0 14px;border-radius:9px}.modes button[aria-pressed=true]{background:var(--gf);color:#fff}
+.sl{position:absolute;left:50%;transform:translateX(-50%);bottom:78px;width:min(360px,82%);display:flex;flex-direction:column;font-size:14px;text-align:center}
+.sl input{width:100%;accent-color:var(--gf);height:34px;margin:0}.sl[hidden]{display:none}
+#tag{position:absolute;pointer-events:none;background:#151815;color:#fff;padding:3px 9px;border-radius:6px;font-size:14px;font-weight:600;transform:translate(-50%,-160%);white-space:nowrap}
+#carga{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--mut);pointer-events:none}
+.panel{display:flex;flex-direction:column;border-left:1px solid var(--line);height:100%;overflow:hidden}
+nav{display:flex;overflow-x:auto;background:var(--gf);flex:none;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 13px;border-bottom:4px solid transparent}
+nav a[aria-current=true]{border-color:var(--y)}
+.body{overflow-y:auto;padding:24px 24px 40px;flex:1}
+[hidden]{display:none!important}
+.lista{list-style:none;padding:0;margin:16px 0 0}
+.lista button{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;padding:8px 4px;border-top:1px solid var(--line);font-weight:500;font-size:16px}
+.lista button:hover{background:var(--soft)}.lista span:last-child{color:var(--mut);font-size:14px;font-weight:400}
+.pt{width:16px;height:16px;border-radius:50%;border:1px solid light-dark(#0004,#fff6)}
+#ficha{background:var(--soft);border-radius:14px;padding:18px 18px 8px;margin-bottom:8px}
+#ficha dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0 12px}dt{color:var(--mut)}dd{margin:0}
+.pasos{list-style:none;margin:14px 0 0;padding:0}
+.pasos button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;font-weight:400;font-size:16px;line-height:1.45}
+.pasos b{display:block;font:700 20px/1.2 "Barlow Condensed",Barlow,sans-serif;margin-bottom:2px}
+.pasos button[aria-current=step]{background:light-dark(#e6f1e3,#24391f)}
+.nav2{display:flex;gap:8px;margin:14px 0 0}.nav2 button,.bt{border:1.5px solid var(--gf);border-radius:10px;padding:0 18px}
+.nav2 .sig{background:var(--gf);color:#fff}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 6px}.big strong{font:700 46px/1 "Barlow Condensed",Barlow,sans-serif}
+.barra{height:18px;border-radius:9px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}.barra i{display:block;height:100%;background:var(--y)}
+.mut{color:var(--mut);font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}td,th{padding:9px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+video{width:100%;display:block;border-radius:12px;background:#ccc}figure{margin:0 0 24px}figcaption{margin-top:8px}figcaption b{font-weight:600}
+.pend{padding:0;list-style:none}.pend li{padding:12px 0;border-top:1px solid var(--line)}.pend b{display:block}
+@media(max-width:860px){.app{display:block;height:auto}.stage{position:sticky;top:0;height:52vh;z-index:2;border-bottom:1px solid var(--line)}.panel{border:0;height:auto;overflow:visible}.body{overflow:visible;padding:20px 16px 60px;min-height:60vh}
+ h1{font-size:24px}.top{left:14px;top:10px}.top p{display:none}.modes{bottom:8px}.modes button{padding:0 10px;font-size:14px}.sl{bottom:60px}}
+</style></head><body>
+<div class="app">
+<div class="stage"><canvas id="gl" aria-label="Modelo 3D del rover. Arrastre para girarlo."></canvas>
+ <div class="top"><h1>Rover CUCHUCO 1</h1><p>Arrastra para girar, acerca con la rueda y toca una pieza.</p></div>
+ <div id="tag" hidden></div><div id="carga">Cargando el modelo…</div>
+ <label class="sl" id="slw" hidden><span id="slt"></span><input type="range" id="sl" min="0" max="100" value="0"></label>
+ <div class="modes" role="group" aria-label="Vista"><button data-m="entero" aria-pressed="true">Entero</button><button data-m="abrir">Abrir</button><button data-m="despiece">Piezas</button><button data-m="corte">Corte</button><button data-m="rodar">Rodar</button></div>
+</div>
+<div class="panel"><nav aria-label="Secciones"></nav><div class="body">
+<section id="s-piezas"><h2>Cada pieza y su material</h2><div id="ficha" hidden></div><p id="intro">El satélite completo es el rover: no hay una caja que se abra al caer. El huevo va acostado en el centro, rodeado de un panal impreso que se aplasta con el golpe.</p><ul class="lista" id="lp"></ul></section>
+<section id="s-huevo" hidden><h2>Cómo entra el huevo</h2><p>Se hace a mano y sin herramientas. La argolla y los cables no se tocan.</p><ol class="pasos" id="lh"></ol><div class="nav2"><button data-p="-1">Atrás</button><button class="sig" data-p="1">Siguiente</button></div></section>
+<section id="s-construir" hidden><h2>Cómo se construye</h2><p>Todo se hace con una impresora 3D normal, destornillador, cautín y segueta.</p><ol class="pasos" id="lc"></ol><div class="nav2"><button data-p="-1">Atrás</button><button class="sig" data-p="1">Siguiente</button></div></section>
+<section id="s-compras" hidden><h2>Cuánto cuesta</h2><div class="big"><strong>475 383 COP</strong><span>unos 139,6 USD</span></div><div class="barra" role="img" aria-label="19,9 por ciento del límite"><i style="width:19.9%"></i></div><p class="mut">Es el 19,9 % del límite de 700 USD. Precios vistos en internet el 22 de diciembre de 2026 (el PETG, el 10 de diciembre), con el dólar a 3 405,82 COP. Oscar ya compró motores, puente H, BMP280 y GPS.</p>
+<table><thead><tr><th>Qué se compra</th><th>COP</th></tr></thead><tbody id="tc"></tbody></table>
+<p class="mut">No encontré precio de tornillos M3, bandas de caucho, icopor, cables, tarjeta perforada, epóxico, cargador ni protección de las pilas. Tampoco están sumados los envíos, los repuestos para ensayos ni la estación terrena.</p></section>
+<section id="s-videos" hidden><h2>Cómo debería funcionar</h2><p>Son animaciones para explicar la idea. No muestran resultados de una prueba.</p><div id="lv"></div></section>
+<section id="s-falta" hidden><h2>Lo que falta comprobar</h2><p>Este rover está en el computador: todavía no se ha construido ni lanzado. Esto es lo que puede cambiar el diseño.</p><ul class="pend" id="lf"></ul><p class="mut">Modelo, cálculos y página hechos con apoyo de Claude Opus 5.6 (Anthropic). El equipo debe revisarlos.</p></section>
+</div></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="datos.js"></script><script src="panel.js"></script><script type="module" src="visor.js"></script>
+</body></html>
