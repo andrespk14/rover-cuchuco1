@@ -20,7 +20,9 @@ En el repositorio: Settings, Pages, "Deploy from a branch", rama `main`, carpeta
 - `panel.js`: pestañas y fichas del panel derecho.
 - `visor.js`: visor 3D.
 - `rover.json` y `corte.json`: piezas del rover completo y cortado por la mitad.
-- `caidas.json`: movimiento calculado del rover en siete posturas.
+- `caida.js`: resultados de cada caída, con gráficas y colores de esfuerzo.
+- `caidas.json`: movimiento, frenada y carga calculados en siete posturas.
+- `esfuerzos.json`: esfuerzo sobre el módulo en cada postura, en PETG y en PA12.
 - `impresion/`: placas 3MF, piezas STL y probetas, con su propio LEEME.
 - `*.mp4` y `*.jpg`: videos y sus portadas.
 

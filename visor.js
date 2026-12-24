@@ -62,21 +62,31 @@ function colocar(){const Q=E.abrir>0.0005?poses(E.abrir):{};if(Q.puerta)Q.panpue
   if(F)m.premultiply(F);
   o.matrix.copy(m);o.matrixWorldNeedsUpdate=true;
   if(o.userData.corte&&o.name==='panal_cuerpo'){const a=o.geometry.attributes.position;orig??=a.array.slice();if(o.userData.d!==E.aplastar){o.userData.d=E.aplastar;for(let i=0;i<a.count;i++){const y=Math.abs(orig[3*i+1]),z=orig[3*i+2];if(z>=0||y>=40)continue;const zc=-Math.sqrt(Math.max(692-Math.min(y,26.2)**2,0)),zs=-Math.sqrt(Math.max(4058-y*y,0)),u=Math.min(1,Math.max(0,(z-zs)/Math.max(zc-zs,1))),w=y<26.2?1:(40-y)/13.8;a.array[3*i+2]=z-20*E.aplastar*u*w}a.needsUpdate=true}}}
- const baja=E.despiece*150;som.position.z=-73.2-baja*1.05}
-function pintar(){const sel=P.pieza;for(const o of mallas){const id=o.userData.p,m=o.material;let op=1;
+ pintaEsf(F);const baja=E.despiece*150;som.position.z=-73.2-baja*1.05}
+function pintar(){const ve=modo==='caida'&&window.RES?.ver&&eM;pasto.material.transparent=!!ve;pasto.material.opacity=ve?.3:1;pasto.material.depthWrite=!ve;pasto.material.needsUpdate=true;const sel=P.pieza;for(const o of mallas){const id=o.userData.p,m=o.material;let op=1;
   if(visibles)o.visible=visibles.has(o.name);else o.visible=true;
-  if(!visibles&&sel&&id!==sel)op=.1; 
+  if(!visibles&&sel&&id!==sel)op=.1;const ef=modo==='caida'&&window.RES?.ver&&eM&&!o.userData.corte;if(ef){op=.1;if(o.name==='modulo_der'||P.paso.caidas===0&&o.name==='modulo_izq')o.visible=false} 
   if(m.transparent!==op<1){m.transparent=op<1;m.needsUpdate=true}m.opacity=op;m.depthWrite=op===1;o.castShadow=op===1;o.renderOrder=op<1?1:0;
   m.emissive.set(sobre===id&&op===1?'#1f3d1a':visibles&&nuevas?.has(o.name)?'#2a2300':'#000')}
  pide()}
-const VISTA={entero:[-3.3,-4.6,1.9,0,0,2,455],abrir:[-3.0,-5.0,2.5,0,-40,12,620],despiece:[-3.0,-6.4,2.4,0,-30,-35,930],corte:[.5,-7,1.3,0,0,0,455],rodar:[-3.6,-3.8,1.7,0,0,-6,560],caida:[-1.2,-5,1.1,0,0,10,700]};
+// esfuerzos: el módulo se pinta con el mapa calculado, multiplicado por la fuerza de ese instante
+const RP=[[.93,.93,.9],[.98,.78,.66],[.94,.45,.33],[.78,.12,.1],[.33,.02,.04]].map(c=>new T.Color(...c).convertSRGBToLinear()),TIR=[...Array(256).keys()].map(i=>{const x=i/255*4,a=Math.min(3,x|0);return RP[a].clone().lerp(RP[a+1],x-a)});
+let eM=null,eCarga=null,eK='';
+async function esfuerzo(){const Z=window.RES;if(Z.ver&&!eM){$('#carga').hidden=false;$('#carga').textContent='Cargando los esfuerzos…';eCarga??=bajar('esfuerzos.json',()=>{});try{const d=await eCarga,q=b64(d.p,Int16Array),x=new Float32Array(q.length);for(let i=0;i<q.length;i++)x[i]=q[i]/300;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(x,3));g.setIndex(new T.BufferAttribute(b64(d.i,Uint32Array),1));g.setAttribute('color',new T.BufferAttribute(new Float32Array(x.length),3));
+   const mk=s=>{const o=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85,side:T.DoubleSide,flatShading:true,transparent:true}));o.renderOrder=5;o.matrixAutoUpdate=false;o.userData.s=s;S.add(o);return o};eM={g,d:d.e.map(f=>f.map(e=>b64(e,Uint8Array))),o:[mk(1),mk(-1)]}}catch{eCarga=null;$('#carga').textContent='No se pudieron cargar los esfuerzos. Toca otra vez.';return}$('#carga').hidden=true}
+ if(modo!=='caida'){poner('caida')}else{camara(Z.ver?'esfuerzo':'caida');pintar()}}
+function pintaEsf(F){const Z=window.RES,on=modo==='caida'&&Z?.ver&&eM&&F;if(eM)eM.o.forEach((o,k)=>o.visible=!!on&&(k===0||P.paso.caidas===0));if(!on)return;
+ const c=window.CAIDAS[P.paso.caidas],t=E.caer*(VUELO+(c.q.length-1)*c.dt)-VUELO,k=Math.max(0,Math.min(c.L.length-1,Math.round(t/c.dt))),f=t<0?0:c.L[k],K=P.paso.caidas+'|'+Z.mat+'|'+f;
+ if(K!==eK){eK=K;const a=eM.d[P.paso.caidas][Z.mat],q=eM.g.attributes.color;for(let i=0;i<a.length;i++){const w=TIR[Math.min(255,a[i]*f)|0];q.array[3*i]=w.r;q.array[3*i+1]=w.g;q.array[3*i+2]=w.b}q.needsUpdate=true}
+ for(const o of eM.o){o.matrix.copy(F);if(o.userData.s<0)o.matrix.multiply(new T.Matrix4().makeScale(-1,1,1));o.matrixWorldNeedsUpdate=true}}
+const VISTA={esfuerzo:[4.6,-3.4,1.3,20,0,-42,600],entero:[-3.3,-4.6,1.9,0,0,2,455],abrir:[-3.0,-5.0,2.5,0,-40,12,620],despiece:[-3.0,-6.4,2.4,0,-30,-35,930],corte:[.5,-7,1.3,0,0,0,455],rodar:[-3.6,-3.8,1.7,0,0,-6,560],caida:[-1.2,-5,1.1,0,0,10,700]};
 let viaje=null;
 function camara(n,ya){const v=Array.isArray(n)?n:n==='armar'?ARMADO[P.paso.armar].cam:VISTA[n],d=new T.Vector3(v[0],v[1],v[2]).normalize(),as=Math.min(1,C.aspect/1.25),a=new T.Vector3(v[3],v[4],v[5]),p=a.clone().add(d.multiplyScalar(v[6]/as**.9));if(ya||quieto){C.position.copy(p);O.target.copy(a);O.update();pide();return}viaje={p0:C.position.clone(),a0:O.target.clone(),p,a,t:0};pide()}
 async function poner(m){modo=m;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  M.abrir=m==='abrir'?1:0;M.despiece=m==='despiece'?1:0;M.aplastar=0;if(m!=='armar')corrido=false;if(m!=='rodar')sinCola=false;pasto.visible=m==='rodar'||m==='caida';som.visible=!pasto.visible&&m!=='armar';
  const s=$('#slw'),t={abrir:'Abrir',despiece:'Separar las piezas',corte:'Golpe: aplastar el panal',armar:'Armado',caida:'Caída en cámara lenta'}[m];s.hidden=!t;$('#slt').textContent=t||'';$('#sl').value=['corte','armar','caida'].includes(m)?0:100;
  if(m==='corte'&&!hayCorte){$('#carga').hidden=false;$('#carga').textContent='Cargando el corte…';hayCorte=bajar('corte.json',()=>{}).then(L=>meter(L,corte));try{await hayCorte}catch{hayCorte=null;$('#carga').textContent='No se pudo cargar el corte. Toca Corte otra vez.';return}$('#carga').hidden=true;if(modo!=='corte')return}
- corte.visible=m==='corte';entero.visible=!corte.visible;camara(m);pintar()}
+ corte.visible=m==='corte';entero.visible=!corte.visible;camara(m==='caida'&&window.RES?.ver&&eM?'esfuerzo':m);pintar()}
 document.querySelector('.modes').onclick=e=>{const b=e.target.closest('button');if(b){visibles=nuevas=null;poner(b.dataset.m)}};
 $('#sl').oninput=e=>{const v=e.target.value/100,c={abrir:'abrir',despiece:'despiece',corte:'aplastar',armar:'armar',caida:'caer'}[modo];if(!c)return;corrido=false;M[c]=E[c]=v;pide()};
 const verPaso=()=>{const a=ARMADO[P.paso.armar];visibles=new Set([...a.base,...a.mov.flatMap(m=>m[0])]);nuevas=new Set(a.mov.flatMap(m=>m[0]));if(modo!=='armar')poner('armar');else camara('armar');E.armar=0;M.armar=1;$('#slw').hidden=!a.mov.length};
@@ -101,10 +111,10 @@ function cuadro(t){ped=0;const dt=Math.min(.05,(t-ult)/1000||.016);ult=t;let sig
  if(modo==='rodar'&&!quieto){if(sinCola){E.cuerpo+=dt*3;E.giro+=dt*.25;tex.offset.y-=dt*.25*73/1040*5}else{E.giro+=dt*3.2;tex.offset.y-=dt*3.2*73/1040*5}sigue=true}else if(modo!=='rodar')E.giro=0;
  if(viaje){viaje.t=Math.min(1,viaje.t+dt/.8);const s=su(viaje.t);C.position.lerpVectors(viaje.p0,viaje.p,s);O.target.lerpVectors(viaje.a0,viaje.a,s);if(viaje.t===1)viaje=null;sigue=true}
  if(modo==='armar'||modo==='caida'){const c=modo==='armar'?'armar':'caer';if(document.activeElement!==$('#sl')||sigue)$('#sl').value=E[c]*100;if(modo==='armar'){const mv=ARMADO[P.paso.armar].mov;$('#slt').textContent=mv.length?`Paso ${P.paso.armar+1}: ${mv[Math.min(mv.length-1,Math.floor(E.armar*mv.length))][2]}`:'';if(corrido&&E.armar>=1){pausa+=dt;sigue=true;if(pausa>1.4){pausa=0;if(P.paso.armar<ARMADO.length-1)P.pasos('armar',P.paso.armar+1);else corrido=false}}else pausa=0}}
- colocar();if(O.update())sigue=true;R.render(S,C);if(sigue)pide()}
+ colocar();if(modo==='caida'&&window.CAIDAS){const c=window.CAIDAS[P.paso.caidas];window.RES?.mueve(E.caer*(VUELO+(c.q.length-1)*c.dt)-VUELO)}if(O.update())sigue=true;R.render(S,C);if(sigue)pide()}
 O.addEventListener('change',pide);
 const ro=new ResizeObserver(()=>{const b=cv.parentElement;R.setSize(b.clientWidth,b.clientHeight,false);const a=C.aspect;C.aspect=b.clientWidth/b.clientHeight;C.updateProjectionMatrix();if(Math.abs(a-C.aspect)>.15)camara(modo,true);pide()});ro.observe(cv.parentElement);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&P.pieza)P.elegir(null)});
-window.VISOR={E,M,poner,pide,R,S,C,cuadro};
+window.VISOR={esfuerzo,E,M,poner,pide,R,S,C,cuadro};
 camara('entero',true);
 bajar('rover.json',n=>{$('#carga').textContent=`Cargando el modelo… ${(n/1e6).toFixed(1).replace('.',',')} de 1,7 MB`}).then(L=>{meter(L,entero);$('#carga').hidden=true;P.oir('sec');pintar()}).catch(()=>{$('#carga').textContent='No se pudo cargar el modelo 3D. Recarga la página.'});
