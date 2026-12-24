@@ -1,8 +1,8 @@
 # Rover CUCHUCO 1 en 3D
 
-Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta.
+Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta. La versión 3 agrega el armado animado en 18 pasos, las 7 etapas de prueba, las caídas calculadas y los archivos de impresión.
 
-Es un diseño: todavía no se ha construido ni probado. Las animaciones son ilustraciones, no resultados de ensayo.
+Es un diseño: todavía no se ha construido ni probado. Las caídas y la cola salen de cálculos; las demás animaciones son ilustraciones. Ninguna es un ensayo real.
 
 ## Verla en el computador
 La página lee archivos, así que no sirve abrir `index.html` con doble clic. En esta carpeta, con Python instalado:
@@ -20,6 +20,8 @@ En el repositorio: Settings, Pages, "Deploy from a branch", rama `main`, carpeta
 - `panel.js`: pestañas y fichas del panel derecho.
 - `visor.js`: visor 3D.
 - `rover.json` y `corte.json`: piezas del rover completo y cortado por la mitad.
+- `caidas.json`: movimiento calculado del rover en siete posturas.
+- `impresion/`: placas 3MF, piezas STL y probetas, con su propio LEEME.
 - `*.mp4` y `*.jpg`: videos y sus portadas.
 
 El modelo, el código y los textos se hicieron con ayuda de inteligencia artificial (Claude).
