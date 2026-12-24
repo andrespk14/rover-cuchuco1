@@ -5,14 +5,17 @@ Los tiempos y gramos salieron de cortar las placas en PrusaSlicer 2.7.2 con capa
 | Placa | Material | Gramos con soportes | Horas |
 |---|---|---|---|
 | 1. Cuerpo | PETG | 114 | 10,1 |
-| 2. Módulo derecho, mampara, panal de la puerta, tapas | PETG | 142 | 13,2 |
-| 3. Módulo izquierdo, mampara, un panal de punta, bujes | PETG | 154 | 14,3 |
+| 2. Módulo derecho, mampara, panal de la puerta, tapas | PETG | 144 | 13,2 |
+| 3. Módulo izquierdo, mampara, un panal de punta, bujes | PETG | 156 | 14,3 |
 | 4. Panal del cuerpo, puerta, perillas | PETG | 92 | 6,7 |
 | 5. Llanta y cola | TPU 95A | 58 | 5,5 |
 | 6. Llanta y cola | TPU 95A | 58 | 5,5 |
 | 7. Cunas del huevo, medios aros, un panal de punta | PETG | 102 | 7,3 |
 
-Total: 604 g de PETG, 116 g de TPU y unas 63 horas. Alcanza con un rollo de 1 kg de cada uno.
+Total: 608 g de PETG, 116 g de TPU y unas 63 horas. Alcanza con un rollo de 1 kg de cada uno.
+
+## Módulos para lanzar de 50 m
+Las placas 2 y 3 traen los módulos en PETG. Sirven para armar, rodar y probar desde poca altura. Para el lanzamiento hay que mandar `STL/modulo_der.stl` y `STL/modulo_izq.stl` a un servicio de SLS en nailon PA12. En PETG no aguantan si el rover cae inclinado.
 
 ## Antes de cortar
 - Las placas son para una cama de 256 × 256 mm. Si la impresora es más pequeña, usa las piezas de la carpeta `STL`, que ya vienen acostadas en la posición correcta. La más grande mide 147 mm.
