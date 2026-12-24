@@ -21,6 +21,9 @@ En el repositorio: Settings, Pages, "Deploy from a branch", rama `main`, carpeta
 - `visor.js`: visor 3D.
 - `rover.json` y `corte.json`: piezas del rover completo y cortado por la mitad.
 - `caida.js`: resultados de cada caída, con gráficas y colores de esfuerzo.
+- `fallas.js`: los diez puntos que pueden fallar, cómo se nota cada uno y cómo prepararse.
+- `suelo.js`: pasto, hueco y tierra de la vista de caída.
+- `vuelos.json`: rebote calculado después del primer golpe (aproximado).
 - `caidas.json`: movimiento, frenada y carga calculados en siete posturas.
 - `esfuerzos.json`: esfuerzo sobre el módulo en cada postura, en PETG y en PA12.
 - `impresion/`: placas 3MF, piezas STL y probetas, con su propio LEEME.
