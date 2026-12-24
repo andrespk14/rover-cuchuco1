@@ -14,6 +14,7 @@ fetch('caidas.json').then(r=>r.json()).then(c=>{window.CAIDAS=c;$('#ld').innerHT
 $('#tc').innerHTML=COMPRAS.map(c=>`<tr><td>${esc(c[0])}<br><span class="mut">${c[3]?`<a href="${esc(c[3])}">${c[2]}</a>`:c[2]}</span></td><td>${c[1].toLocaleString('es-CO').replace(/\./g,' ')}</td></tr>`).join('');
 $('#lv').innerHTML=VIDEOS.map(v=>`<figure><video src="${v[0]}.mp4" poster="${v[0]}.jpg" controls loop muted playsinline preload="none" aria-label="${v[1]}"></video><figcaption><b>${v[1]}.</b> ${v[2]}</figcaption></figure>`).join('');
 const co=v=>typeof v==='number'?String(v).replace('.',','):v;$('#tp').innerHTML=PEOR.map(f=>`<tr>${f.map(v=>`<td>${co(v)}</td>`).join('')}</tr>`).join('');$('#lpe').innerHTML=PEOR_QUE.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');
+$('#lse').innerHTML=SEGURO.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');
 $('#lf').innerHTML=FALTA.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');
 const P=window.PANEL={sec:'piezas',paso:{huevo:0,armar:0,etapas:0,caidas:0},pieza:null,oir:()=>{}};
 P.elegir=(id,mover=true)=>{P.pieza=id;const p=PIEZAS.find(x=>x.id===id),f=$('#ficha');f.hidden=!p;$('#intro').hidden=!!p;

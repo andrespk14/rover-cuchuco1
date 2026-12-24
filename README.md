@@ -1,6 +1,6 @@
 # Rover CUCHUCO 1 en 3D
 
-Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta. La versión 3 agrega el armado animado en 18 pasos, las 7 etapas de prueba, las caídas calculadas y los archivos de impresión.
+Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta. La versión 3 agrega el armado animado en 19 pasos, las 7 etapas de prueba, las caídas calculadas y los archivos de impresión.
 
 Es un diseño: todavía no se ha construido ni probado. Las caídas y la cola salen de cálculos; las demás animaciones son ilustraciones. Ninguna es un ensayo real.
 
