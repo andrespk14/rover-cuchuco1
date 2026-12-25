@@ -37,7 +37,7 @@ Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
 | seguro_x2 | 2 | Seguro de la rueda |
 | bloque_argolla_x1 | 1 | Bloque de la argolla |
 
-Son 505 cm³, unos 510 g (505 × 1,01 g/cm³). A 0,275 USD por gramo da 140 USD (510 × 0,275), sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo de 50 m en pasto la pieza que más se estira llega a 4,3 %, y en suelo firme a 13,3 %. Las dos mamparas son distintas: no las pidas repetidas.
+Son 505 cm³, unos 510 g (505 × 1,01 g/cm³). A 0,275 USD por gramo da 140 USD (510 × 0,275), sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo de 50 m en pasto la pieza que más se estira llega a 4,3 %, y en suelo firme a 14,2 %. Las dos mamparas son distintas: no las pidas repetidas.
 
 ## Rover de prueba en PETG
 | Placa | Gramos | Horas |
