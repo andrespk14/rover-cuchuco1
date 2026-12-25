@@ -39,16 +39,26 @@ void motor(int a, int b, float v) {
 
 void escribe(uint8_t reg, uint8_t val) { Wire.beginTransmission(MPU); Wire.write(reg); Wire.write(val); Wire.endTransmission(); }
 
-void leeAcelerometro() {
+// Acelerometro y giroscopio. Deja en L.giro cuanto gira el rover visto desde arriba, este como este el cuerpo.
+void leeAcelerometro(float dt) {
+  static float arriba[3] = {0, 0, 1}, sesgo[3] = {0, 0, 0};
   Wire.beginTransmission(MPU); Wire.write(0x3B);
-  L.acel = Wire.endTransmission(false) == 0 && Wire.requestFrom(MPU, (uint8_t)6) == 6;
-  if (!L.acel) return;
-  int16_t v[3];
-  for (int i = 0; i < 3; i++) { v[i] = Wire.read() << 8; v[i] |= Wire.read(); }
-  float x = v[0] / 2048.f, y = v[1] / 2048.f, z = v[2] / 2048.f;  // escala de 16 g
-  L.a = sqrtf(x * x + y * y + z * z);
-  // OJO: "x" debe ser el eje de las ruedas. Si la placa queda girada, cambiar x por y o z.
-  L.punta = L.a > 0.3f ? fabsf(x) / L.a : 0;
+  L.acel = Wire.endTransmission(false) == 0 && Wire.requestFrom(MPU, (uint8_t)14) == 14;
+  if (!L.acel) { L.giro = NAN; return; }
+  int16_t v[7];
+  for (int i = 0; i < 7; i++) { v[i] = Wire.read() << 8; v[i] |= Wire.read(); }  // 0 a 2 acelerometro, 3 temperatura, 4 a 6 giroscopio
+  float a[3], g[3];
+  for (int i = 0; i < 3; i++) { a[i] = v[i] / 2048.f; g[i] = v[i + 4] / 65.5f; }  // escalas de 16 g y 500 grados por segundo
+  L.a = sqrtf(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
+  // OJO: el primer eje debe ser el de las ruedas. Si la placa queda girada, cambiar a[0] por a[1] o a[2].
+  L.punta = L.a > 0.3f ? fabsf(a[0]) / L.a : 0;
+  float k = dt / (0.5f + dt), m = 0;
+  if (L.a > 0.5f && L.a < 2) for (int i = 0; i < 3; i++) arriba[i] += k * (a[i] / L.a - arriba[i]);  // hacia donde queda arriba, sin las vibraciones
+  for (int i = 0; i < 3; i++) m += arriba[i] * arriba[i];
+  // quieto en el piso: lo que marque el giroscopio es su error, y se resta despues
+  bool quieto = (rover.e == GUARDADO || rover.e == GOLPEADO) && fabsf(L.a - 1) < 0.08f && fabsf(g[0]) + fabsf(g[1]) + fabsf(g[2]) < 15;
+  L.giro = 0;
+  for (int i = 0; i < 3; i++) { if (quieto) sesgo[i] += k * (g[i] - sesgo[i]); L.giro += (g[i] - sesgo[i]) * arriba[i] / sqrtf(m); }
 }
 
 void pagina() {
@@ -64,6 +74,7 @@ void setup() {
   Wire.begin(SDA_, SCL_, 400000);
   Wire.setTimeOut(20);
   escribe(0x6B, 0);     // despierta el MPU6050
+  escribe(0x1B, 0x08);  // giroscopio de 500 grados por segundo
   escribe(0x1C, 0x18);  // 16 g
   escribe(0x1A, 2);     // filtro de 94 Hz
   hayBmp = bmp.begin(0x76);
@@ -90,8 +101,10 @@ void setup() {
 }
 
 void loop() {
+  static uint32_t tMpu = 0;
   uint32_t t = millis();
-  leeAcelerometro();
+  leeAcelerometro((t - tMpu) / 1000.f);
+  tMpu = t;
   if (hayBmp && t - tBmp > 100) {
     tBmp = t;
     float p = bmp.readPressure() / 100;
@@ -99,11 +112,17 @@ void loop() {
   }
   while (Serial.available()) gps.encode(Serial.read());
   bool fijo = gps.location.isValid() && gps.location.age() < 2500;
+  L.nuevo = fijo && gps.location.isUpdated();
   L.vel = fijo && gps.speed.isValid() ? gps.speed.mps() : NAN;
   L.rumbo = fijo && L.vel > 0.1f ? gps.course.deg() : NAN;
   bool hayMeta = metaLat != 0 || metaLon != 0;
   L.dist = fijo && hayMeta ? TinyGPSPlus::distanceBetween(gps.location.lat(), gps.location.lng(), metaLat, metaLon) : NAN;
   L.meta = fijo && hayMeta ? TinyGPSPlus::courseTo(gps.location.lat(), gps.location.lng(), metaLat, metaLon) : NAN;
+
+  if (fijo && hayMeta) {  // metros contados desde la meta
+    L.norte = (gps.location.lat() - metaLat) * 110574;
+    L.este = (gps.location.lng() - metaLon) * 111320 * cos(metaLat * DEG_TO_RAD);
+  } else L.nuevo = false;
 
   Orden o = rover.paso(t, L);
   motor(SEN_A, SEN_B, o.der);

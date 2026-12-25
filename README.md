@@ -26,6 +26,6 @@ Luego se abre http://localhost:8000 en el navegador. Necesita internet, porque c
 - `arranques.json`: seis arranques simulados.
 - `impresion/`: piezas STL, placas 3MF, probetas y el rover de prueba en PETG, con su propio LEEME.
 - `simulacion/ansys/`: modelo del choque para repetirlo en ANSYS.
-- `programa/arranque/`: borrador del programa de arranque para la ESP32-CAM y su prueba para computador.
+- `programa/arranque/`: borrador del programa para la ESP32-CAM. `prueba.cpp` revisa la lógica y `cancha.cpp` lo hace buscar una meta, los dos en el computador.
 
 El modelo, el código y los textos se hicieron con ayuda de inteligencia artificial (Claude).
