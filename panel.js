@@ -1,7 +1,8 @@
 { // panel derecho: fichas, pasos, compras y navegación por #hash
 const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SEC=[['piezas','Piezas'],['armar','Armado'],['caidas','Caída'],['arranque','Arranque'],['riesgos','Riesgos'],['etapas','Etapas'],['huevo','Huevo'],['compras','Costo'],['falta','Falta']];
-$('nav').innerHTML=SEC.map(([i,t])=>`<a href="#${i}" id="n-${i}">${t}</a>`).join('');
+const GRU=[['Rover',[['inicio','Resumen'],['piezas','Piezas'],['compras','Costo']]],['Caída',[['caidas','Golpe'],['arranque','Arranque']]],['Armarlo',[['armar','Paso a paso'],['huevo','Meter el huevo'],['etapas','Etapas']]],['Riesgos',[['riesgos','Uno por uno'],['baterias','Baterías'],['falta','Lo que falta']]]];
+const SEC=GRU.flatMap(g=>g[1]),grupo=i=>GRU.find(g=>g[1].some(s=>s[0]===i));
+$('nav').innerHTML=GRU.map(([t,L])=>`<a href="#${L[0][0]}" data-g="${t}">${t}</a>`).join('');
 $('#lp').innerHTML=PIEZAS.map(p=>`<li><button data-id="${p.id}"><i class="pt" style="background:${p.c}"></i><span>${p.t}</span><span>${p.mat.split(/, | y | de \d|:/)[0]}</span></button></li>`).join('');
 $('#lh').innerHTML=HUEVO.map((p,i)=>`<li><button data-i="${i}"><b>${i+1}. ${p[0]}</b>${p[1]}</button></li>`).join('');
 $('#lc').innerHTML=ARMADO.map((p,i)=>`<li><button data-i="${i}"><b>${i+1}. ${p.t}</b></button><div class="det" hidden><p class="mut"><b>Se necesita:</b> ${p.h}.</p><ul>${p.x.map(x=>`<li>${x}</li>`).join('')}</ul><p class="ok"><b>Antes de seguir:</b> ${p.r}</p></div></li>`).join('');
@@ -11,12 +12,13 @@ const pintaEtapas=()=>{$('#le').innerHTML=ETAPAS.map((e,i)=>{const n=e.pasa.leng
  return`<li class="${todo?'lista-ok':''}"><button data-i="${i}"><b>${i+1}. ${e.t}</b><span class="mut">${todo?'Cumplida':lib?`Faltan ${n-e.pasa.filter((_,k)=>ok(k)).length} de ${n}`:'Espera a la etapa anterior'}</span></button><div class="det" hidden><h4>Qué se arma</h4><p>${e.hace}</p><h4>Qué se prueba</h4><ul>${e.prueba.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Pasa si cumple todo</h4>${e.pasa.map((x,k)=>`<label class="chk"><input type="checkbox" data-k="${i}-${k}" ${ok(k)?'checked':''} ${lib?'':'disabled'}><span>${x}</span></label>`).join('')}<h4>Si falla</h4><p>${e.falla}</p></div></li>`}).join('')};pintaEtapas();
 $('#le').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;hechas=e.target.checked?[...hechas,k]:hechas.filter(x=>x!==k);guarda.poner(hechas);pintaEtapas();pasos('etapas',P.paso.etapas,false);$(`[data-k="${k}"]`)?.focus()});
 // golpes y arranques calculados
-window.DATOS=Promise.all(['choques.json','arranques.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}))).then(([c,a])=>{window.CHOQUES=c.casos;window.ARRANQUES=a;
- $('#ld').innerHTML=c.casos.map((p,i)=>`<li><button data-i="${i}"><b>${p.t}</b>${GOLPE[p.a][0]}</button>${window.RES.det(p,i)}</li>`).join('');
+window.DATOS=Promise.all(['golpes.json','arranques.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}))).then(([c,a])=>{window.GOLPES=c;window.ARRANQUES=a;window.RES?.llena(c);
  $('#la').innerHTML=a.map((p,i)=>`<li><button data-i="${i}"><b>${p.t}</b>${p.x}</button></li>`).join('');
- for(const s of['caidas','arranque'])if(P.sec===s)pasos(s,P.paso[s],false)}).catch(()=>{$('#ld').innerHTML=$('#la').innerHTML='<li>No se pudo cargar. Recarga la página.</li>'});
+ if(P.sec==='arranque')pasos('arranque',P.paso.arranque,false)}).catch(()=>{$('#mat').innerHTML=$('#la').innerHTML='<li>No se pudo cargar. Recarga la página.</li>'});
 const filas=(q,L,cab)=>{$(q).innerHTML=`<thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${L.map(f=>`<tr>${f.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>`};
-filas('#tarr',ARR,['Terreno','Versión 4','Versión 3','Tarda']);filas('#tsub',SUB,['Inclinación','Motor de 0,15 N·m','Motor de 0,24 N·m']);if(SUELOS.length)filas('#tsu',SUELOS,['Caso','Fuerza del suelo','Al huevo','Resultado']);$('#nsu').textContent=NOTA_SUELOS;
+filas('#tarr',ARR,['Terreno','Versión 4','Versión 3','Tarda']);filas('#tsub',SUB,['Inclinación','Pasto corto','Pasto alto']);$('#nhu').textContent='Hueco de 220 por 160 mm de fondo, con el rover quieto adentro. De 35 mm con pared no sale con ninguno de los dos motores.';filas('#thu',HUECOS,['Pared del hueco','Hasta dónde sale con 0,20 N·m','Con 0,24 N·m']);$('#lbat').innerHTML=BATERIA.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');filas('#tbat',CUENTA_BAT,['Cuenta','Resultado']);$('#nbat').textContent=NOTA_BAT;
+// voltajes: lo que da cada batería contra lo que pide la cámara
+$('#fvolt').innerHTML=(()=>{const X=v=>10+v*36,b=(y,a,c,t,k)=>`<text class="h" x="10" y="${y-9}">${t}</text><rect x="${X(0)}" y="${y}" width="${X(9)-X(0)}" height="22" rx="4" class="vf"/><rect x="${X(a)}" y="${y}" width="${X(c)-X(a)}" height="22" rx="4" fill="${k}"/><path d="M${X(5)} ${y-5}v32" class="vl"/>`;return`<svg viewBox="0 0 345 158" role="img" aria-label="Una pila da de 3 a 4,2 voltios y no llega a los 5 que pide la cámara. Dos celdas dan de 6,6 a 8,4 y sí alcanzan.">${b(26,3,4.2,'Una pila 18650 da de 3 a 4,2 V: no llega','#c4002c')}${b(88,6.6,8.4,'Dos celdas en serie dan de 6,6 a 8,4 V: sobra','#479740')}<text x="${X(0)}" y="132">0 V</text><text class="h" x="${X(5)}" y="132" text-anchor="middle">5 V para la cámara</text><text x="${X(9)}" y="132" text-anchor="end">9 V</text></svg>`})();
 $('#tc').innerHTML=COMPRAS.map(c=>`<tr><td>${esc(c[0])}<br><span class="mut">${c[3]?`<a href="${esc(c[3])}">${c[2]}</a>`:c[2]}</span></td><td>${c[1].toLocaleString('es-CO').replace(/\./g,' ')}</td></tr>`).join('');
 $('#lprog').innerHTML=PROG.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');
 $('#lse').innerHTML=SEGURO.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');
@@ -25,14 +27,14 @@ $('#lf').innerHTML=FALTA.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('');
 $('#esq').innerHTML=(()=>{const c=(x,y,w,h,t,u='')=>`<rect class="c" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="h" x="${x+w/2}" y="${y+(u?h/2-3:h/2+5)}" text-anchor="middle">${t}</text>${u?`<text x="${x+w/2}" y="${y+h/2+14}" text-anchor="middle">${u}</text>`:''}`,l=(d,k)=>`<path d="${d}" stroke="${k}"/>`,R='#c4302b',A='#2f6fd0';
  return`<svg viewBox="0 0 360 520" role="img" aria-label="Esquema: la batería pasa por el fusible y el interruptor, y de ahí sale al puente H y al regulador de 5 voltios">`+l('M180 52V74 M180 118V140 M180 184V206H90V232 M180 206H270V232 M270 276V300',R)+l('M90 276V404',R)+l('M270 344V404',R)+l('M224 404V376H130V276',A)
  +c(90,8,180,44,'Batería LiPo 2S','7,4 V')+c(90,74,180,44,'Fusible de 3 A','cerca de la batería')+c(90,140,180,44,'Interruptor','tapón de caucho')+c(8,232,164,44,'Puente H TB6612','entra por VM')+c(188,232,164,44,'Diodo y condensador','Schottky, 2200 µF')+c(188,300,164,44,'Regulador MP1584','puesto en 5,0 V')+c(8,404,164,44,'2 motores N20','AO1, AO2, BO1, BO2')+c(188,404,164,44,'ESP32-CAM','pin 5V')+`<text x="180" y="478" text-anchor="middle">Rojo: corriente. Azul: órdenes a los motores.</text><text x="180" y="500" text-anchor="middle">Todas las tierras (GND) van unidas.</text>`+'</svg>'})()+`<table><thead><tr><th>Pin de la ESP32-CAM</th><th>Va a</th></tr></thead><tbody>${PINES.map(p=>`<tr><td>${p[0]}</td><td style="text-align:left;white-space:normal">${p[1]}</td></tr>`).join('')}</tbody></table>`;
-const P=window.PANEL={sec:'piezas',paso:{huevo:0,armar:0,etapas:0,caidas:0,arranque:0},pieza:null,riesgos:RIESGOS,riesgo:null,oir:()=>{}};
+const P=window.PANEL={sec:'inicio',paso:{huevo:0,armar:0,etapas:0,caidas:0,arranque:0},pieza:null,riesgos:RIESGOS,riesgo:null,oir:()=>{}};
 P.elegir=(id,mover=true)=>{P.pieza=id;const p=PIEZAS.find(x=>x.id===id),f=$('#ficha');f.hidden=!p;$('#intro').hidden=!!p;
  if(p){f.innerHTML=`<h3>${p.t}</h3><dl><dt>Material</dt><dd>${esc(p.mat)}</dd><dt>Cómo se hace</dt><dd>${p.como}</dd><dt>Por qué</dt><dd>${p.por}</dd>${p.fu?`<dt>Resistencia</dt><dd>${p.fu}</dd>`:''}<dt>Precio</dt><dd>${p.precio}</dd><dt>Masa</dt><dd>${p.masa}</dd></dl><button class="bt" id="quitar" style="margin-bottom:10px">Quitar selección</button>`;$('#quitar').onclick=()=>P.elegir(null);
   if(P.sec!=='piezas')location.hash='piezas';if(mover)(matchMedia('(max-width:860px)').matches?0:$('.body').scrollTo({top:0}))}
  P.oir('pieza')};
 $('#lp').onclick=e=>{const b=e.target.closest('button');if(b)P.elegir(b.dataset.id)};
-const LIS={huevo:'#lh',armar:'#lc',etapas:'#le',caidas:'#ld',arranque:'#la'};
-function pasos(s,i,ver=true){const l=$(LIS[s]),B=[...l.querySelectorAll('button[data-i]')];if(!B.length)return;P.paso[s]=Math.max(0,Math.min(B.length-1,i));B.forEach((b,j)=>{const act=j===P.paso[s];act?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const d=b.parentElement.querySelector('.det');if(d)d.hidden=!act});if(s==='caidas')window.RES?.dibuja();
+const LIS={huevo:'#lh',armar:'#lc',etapas:'#le',arranque:'#la'};
+function pasos(s,i,ver=true){if(!LIS[s])return;const l=$(LIS[s]),B=[...l.querySelectorAll('button[data-i]')];if(!B.length)return;P.paso[s]=Math.max(0,Math.min(B.length-1,i));B.forEach((b,j)=>{const act=j===P.paso[s];act?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const d=b.parentElement.querySelector('.det');if(d)d.hidden=!act});
  const m=$('#cont-'+s);if(m)m.textContent=`${P.paso[s]+1} de ${B.length}`;if(ver)irA(B[P.paso[s]].parentElement,s);P.oir('paso')}
 for(const s in LIS){const d=$('#s-'+s);d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i)pasos(s,+b.dataset.i);if(b.dataset.p)pasos(s,P.paso[s]+ +b.dataset.p)})}
 // deja el paso elegido justo debajo de los botones
@@ -47,8 +49,8 @@ const pintaRiesgos=()=>{const r=P.riesgo;$('#lr').innerHTML=RIESGOS.map((f,i)=>{
 const tocaR=(i,mover)=>{const r=RIESGOS[i];P.riesgo=P.riesgo===r?null:r;pintaRiesgos();P.oir('riesgo');if(P.riesgo&&mover)$(`#lr [data-r="${i}"]`).scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('.stage').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)tocaR(+b.dataset.r,!matchMedia('(max-width:860px)').matches)});
 $('#lr').addEventListener('click',e=>{const b=e.target.closest('button[data-r]'),a=e.target.closest('a[data-e]');if(b)tocaR(+b.dataset.r);if(a)P.paso.etapas=+a.dataset.e});
-{const n=e=>RIESGOS.filter(r=>r.e===e).length;$('#cuenta').textContent=`De ${RIESGOS.length} riesgos, ${n(2)} ya no están en el diseño, ${n(1)} bajaron, ${n(3)} dependen de una prueba y ${n(0)} siguen sin resolver.`}
-const ir=()=>{const h=location.hash.slice(1);P.sec=SEC.some(s=>s[0]===h)?h:'piezas';for(const[i]of SEC){$('#s-'+i).hidden=i!==P.sec;$('#n-'+i).setAttribute('aria-current',i===P.sec)}
- P.riesgo=null;pintaRiesgos();$('#n-'+P.sec).scrollIntoView({block:'nearest',inline:'nearest'});$('.body').scrollTop=0;if(P.paso[P.sec]!=null)pasos(P.sec,P.paso[P.sec],false);P.oir('sec')};
+{const n=e=>RIESGOS.filter(r=>r.e===e).length;$('#cuenta').textContent=`De ${RIESGOS.length} riesgos, ${n(2)} ya no están en el diseño, ${n(1)} bajaron, ${n(3)} dependen de una prueba y ${n(0)} ${n(0)===1?'sigue':'siguen'} sin resolver.`}
+const ir=()=>{const h=location.hash.slice(1);P.sec=SEC.some(s=>s[0]===h)?h:'inicio';const g=grupo(P.sec);for(const[i]of SEC)$('#s-'+i).hidden=i!==P.sec;document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.g===g[0]));$('#sub').innerHTML=g[1].map(([i,t])=>`<a href="#${i}" aria-current="${i===P.sec}">${t}</a>`).join('');
+ P.riesgo=null;pintaRiesgos();$('.body').scrollTop=0;if(P.paso[P.sec]!=null)pasos(P.sec,P.paso[P.sec],false);P.oir('sec')};
 addEventListener('hashchange',ir);P.ir=ir;ir();
 }
