@@ -35,6 +35,8 @@ for i,k in enumerate(nom):
     d=(fis[i]+ex[i])/fis[i]*1.01e-9;mp(i+1,1650.,.39,d);dens.append((k,round(float(fis[i]),1),round(float(ex[i]),1),d));w(f'TB,BISO,{i+1:6d},   1,   2');w('TBTEM,  0.00000000    ,   1');w('TBDAT,      1,  46.0000000    ,  20.0000000    ,')
 mp(nm+1,25.,.05,s.mpanal/s.V0.sum()*1e-6);mp(nm+2,3000.,.3,s.mc/Vh*1e-6);mp(nm+3,100.,.05,1.6e-9)
 for (ci,ti),i in sid.items():w(f'SECTYPE,{i:5d},SHELL,  ,{nom[ci][:8]}');w('SECOFFSET, MID');w(f'SECBLOCK,{1:5d}');w(f'  {ti:.6f}    , {ci+1:9d}, 0.000000    ,        5')
+so=len(sid)   # los solidos llevan su propia seccion: si comparten la 1, el programa le cambia el espesor al tambor
+for j in(1,2,3):w(f'SECTYPE,{so+j:5d},SOLID')
 mapa={int(v):i+1 for i,v in enumerate(usa)};w(f'NBLOCK,6,SOLID,{len(usa):10d},{len(usa):10d}');w('(3i9,6e21.13e3)')
 f=lambda v:f'{v:21.13E}'[:-2]+f'{0:01d}'+f'{v:21.13E}'[-2:] if 0 else f'{v:.13E}'.rjust(20)
 def e3(v):
@@ -42,9 +44,9 @@ def e3(v):
 for v in usa:w(f'{mapa[int(v)]:9d}{0:9d}{0:9d}'+''.join(e3(float(q)) for q in ALL[v]))
 w('N,R5.3,LOC,       -1,');E=[]
 for q,ci,ti in zip(Q,c,t):E.append((ci+1,1,sid[(int(ci),round(float(ti),3))],[mapa[int(v)] for v in q]))
-for h in H:E.append((nm+1,2,1,[mapa[int(v)] for v in h]))
-for h in Hh:E.append((nm+2,3,1,[mapa[int(v)+N0] for v in h]))
-for h in Hs:E.append((nm+3,4,1,[mapa[int(v)+N0+len(Xw)] for v in h]))
+for h in H:E.append((nm+1,2,so+1,[mapa[int(v)] for v in h]))
+for h in Hh:E.append((nm+2,3,so+2,[mapa[int(v)+N0] for v in h]))
+for h in Hs:E.append((nm+3,4,so+3,[mapa[int(v)+N0+len(Xw)] for v in h]))
 w(f'EBLOCK,19,SOLID,{len(E):10d},{len(E):10d}');w('(19i9)')
 for i,(ma,ty,se,q) in enumerate(E):w(''.join(f'{v:9d}' for v in [ma,ty,1,se,0,0,0,0,len(q),0,i+1,*q]))
 w(f'{-1:9d}')

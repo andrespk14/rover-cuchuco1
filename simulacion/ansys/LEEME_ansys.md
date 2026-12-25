@@ -13,6 +13,10 @@ Objetivo: repetir en ANSYS el choque desde 50 m que ya se calculó con un progra
 - Componentes de nodos BASE_SUELO y ROVER_NODOS.
 - La masa de llanta, motores, batería, tarjetas y tornillos ya está repartida en la densidad de cada pieza. Rover completo: 912 g en esta malla.
 
+## Al importar
+- En External Model, abrir las propiedades del archivo y escoger las unidades **Metric (tonne, mm, s)**. Si se dejan en metros, la masa sale 1 000 veces menor.
+- Revisar que el tambor quede con sus dos espesores, 1,8 y 3,6 mm, y que el rover pese 912 g. Si no da eso, no correr todavía.
+
 ## Materiales
 | Material | E (MPa) | Poisson | Densidad (t/mm3) | Plasticidad |
 |---|---|---|---|---|
