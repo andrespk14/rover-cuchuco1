@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {crearSuelo} from './suelo.js';
-import {crearVuelo,doblable} from './vuelo.js';
+import {crearVuelo,doblable,usaSuelo} from './vuelo.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const $=q=>document.querySelector(q),P=window.PANEL,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MAT={tpu:["#26272a",.72,0],verde:["#3f8f3a",.42,0],claro:["#e9eae8",.42,0],gris:["#8b9298",.42,0],azul:["#1d4fb0",.42,0],amarillo:["#f0bd12",.45,0],rojo:["#da3027",.38,0],negro:["#2a2b2f",.45,0],zinc:["#cfd2d5",.3,1],huevo:["#ddaf8e",.5,0],cuna:["#e0532f",.5,0],panal:["#fdd400",.5,0],panal2:["#edad00",.5,0],laton:["#edcb89",.3,1],celda:["#5b6b8c",.35,0],pcb_azul:["#2759a0",.4,0],pcb_azulc:["#3f7cda",.4,0],pcb_morado:["#733090",.4,0],pcb_rojo:["#bc2727",.4,0],ceramica:["#e1d4bc",.6,0]};
@@ -21,7 +21,7 @@ const som=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.ShadowMaterial({opacit
 // pasto para el modo Rodar
 const tx=document.createElement('canvas');tx.width=tx.height=512;{const c=tx.getContext('2d');c.fillStyle='#5d8c3b';c.fillRect(0,0,512,512);for(let i=0;i<9000;i++){const x=Math.random()*512,y=Math.random()*512,a=Math.random()*6.3,l=4+Math.random()*9;c.strokeStyle=['#4c7a2e','#79a84c','#3f6826','#8bb35a'][i%4];c.lineWidth=1.4;for(const ox of[0,-512,512])for(const oy of[0,-512,512]){if(x+ox<-15||x+ox>527||y+oy<-15||y+oy>527)continue;c.beginPath();c.moveTo(x+ox,y+oy);c.lineTo(x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);c.stroke()}}}
 const tex=new T.CanvasTexture(tx);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(5,5);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
-const suelo=crearSuelo(S,tex);suelo.gr.visible=false;S.add(sol.target);
+const suelo=crearSuelo(S,tex);usaSuelo(suelo);suelo.gr.visible=false;S.add(sol.target);
 const O=new OrbitControls(C,cv);O.enableDamping=!quieto;O.dampingFactor=.08;O.minDistance=180;O.maxDistance=1600;O.enablePan=false;
 
 const EJE=/^(rueda|llanta|punta|disco_clic|leva|t_punta)_/,NAILON=/^(rueda|punta|tambor|mampara|tapon|aro|seguro|tapa_|disco_clic|leva|bloque)/;

@@ -22,9 +22,10 @@ ${cola?`vec4 mu=modelMatrix*vec4(transformed,1.);vec2 ij=(mu.xy+240.)/480.;float
 ${color?`if(uEsf>.5){float e=vE;vec3 k=mix(vec3(.80,.82,.80),vec3(1.,.72,.05),smoothstep(.08,.42,e));k=mix(k,vec3(.95,.28,.02),smoothstep(.42,.62,e));k=mix(k,vec3(.62,.01,.02),smoothstep(.62,1.,e));k=mix(k,vec3(.12,0.,.05),smoothstep(1.,2.,e));diffuseColor.rgb=k;}`:cau?'if(uEsf>.5)discard;':`if(uEsf>.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8),.55);`}`)
   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(uCorte>.5&&!gl_FrontFacing)totalEmissiveRadiance+=diffuseColor.rgb*.32;')}};
  m.customProgramCacheKey=()=>'v'+(cola?'c':'')+(color?'n':'')+(cau?'l':'')+(m.isMeshDepthMaterial?'d':'')+(n.startsWith('panal')?'g':'')}
-let sueloU={};
+// la cola lee el relieve del suelo: tiene que existir antes de dibujarla por primera vez, o la tarjeta gráfica no la muestra
+let sueloU={};export const usaSuelo=s=>{sueloU={uH:s.u.uH}};
 export function crearVuelo({S,C,O,mallas,suelo,sol,R}){
- sueloU={uH:suelo.u.uH};
+ usaSuelo(suelo);
  // cancha con líneas, árboles y dron: dan la escala
  const mundo=new T.Group();mundo.visible=false;S.add(mundo);
  const cielo=new T.Mesh(new T.SphereGeometry(180000,24,12),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).z;vec3 c=mix(vec3(.80,.90,.96),vec3(.20,.47,.80),smoothstep(0.,.55,h));c=mix(vec3(.62,.74,.70),c,smoothstep(-.03,.03,h));gl_FragColor=vec4(c,1.);}'}));cielo.renderOrder=-5;mundo.add(cielo);
