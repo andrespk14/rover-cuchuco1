@@ -117,7 +117,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&P.pieza)P.elegir(null)});
 const enA=new T.Vector3();let pin=null;
 let corre=0;function camCaida(d){const q=V.mira(d,C.aspect);/* en el celular corre la imagen para que el tablero no tape el golpe */{const w=R.domElement.clientWidth,h=R.domElement.clientHeight,x=w<600&&d.cap===1?.17:0;corre+=(x-corre)*(quieto?1:.12);if(Math.abs(x-corre)<.002)corre=x;corre?C.setViewOffset(w,h,-corre*w,0,w,h):C.view&&C.clearViewOffset()}if(!libre){O.target.copy(q.en);C.position.copy(q.en).add(q.de);if(Math.abs(C.fov-q.fov)>.01){C.fov=q.fov;C.updateProjectionMatrix()}}else{const dx=va.copy(q.en).sub(enA);O.target.add(dx);C.position.add(dx)}enA.copy(q.en);O.minDistance=250;O.maxDistance=6000;
  sol.target.position.copy(d.cen);sol.position.set(-260,-330,520).add(d.cen);sol.target.updateMatrixWorld();C.lookAt(O.target);C.updateMatrixWorld();
- const p=$('#aqui'),v=d.cap===1&&d.mx>=9||d.cap===1&&window.RES.color&&d.mx>.4;p.hidden=!v;if(v){vb.copy(d.pto).project(C);p.style.transform=`translate(${((vb.x+1)/2*cv.clientWidth).toFixed(1)}px,${((1-vb.y)/2*cv.clientHeight).toFixed(1)}px)`}}
+ const p=$('#aqui'),v=d.cap===1&&d.mx>=22||d.cap===1&&window.RES.color&&d.mx>.4;p.hidden=!v;if(v){vb.copy(d.pto).project(C);p.style.transform=`translate(${((vb.x+1)/2*cv.clientWidth).toFixed(1)}px,${((1-vb.y)/2*cv.clientHeight).toFixed(1)}px)`}}
 // la cámara acompaña al rover cuando rebota
 const offP=new T.Vector3(),offN=new T.Vector3();
 function sigueRover(){if(modo!=='arranque')return;const i=mIr();if(!i)return;const e=i.F.elements;offN.set(e[12],e[13],Math.max(0,e[14])*.6);if(!viaje){O.target.add(offN).sub(offP);C.position.add(offN).sub(offP)}offP.copy(offN);sol.target.position.copy(offP);sol.position.set(-260,-330,520).add(offP)}

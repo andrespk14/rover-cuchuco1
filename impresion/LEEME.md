@@ -1,19 +1,19 @@
 # Cómo imprimir el rover (versión 4)
 
-**Cambio del 25 de diciembre:** la rueda, la llanta y las dos mamparas son nuevas. ANSYS mostró que la rueda anterior se partía al caer de 50 m en pasto. No uses los archivos viejos de esas piezas.
+**Cambio del 25 de diciembre:** el nailon ahora es **PA11**, no PA12. ANSYS mostró que en PA12 las piezas se estiran 18,4 % al caer de 50 m en pasto, y el PA12 rompe entre 9 y 20 %. El PA11 rompe entre 25 y 50 %. También cambiaron la rueda, que ahora tiene 24 costillas derechas, el aro de refuerzo, las mamparas, el cuerpo, los tapones, el embrague y los panales de los lados. No uses archivos anteriores a este.
 
 Nada se ha impreso todavía. Los gramos y horas salieron de cortar las placas en PrusaSlicer 2.7.2 con boquilla de 0,4 mm; en otra impresora cambian. Las placas son para una cama de 256 × 256 mm.
 
 ## En qué orden
 1. **Probetas y piezas pequeñas** (`probetas` y placa 7). Se revisan medidas y se escoge el relleno del panal.
 2. **Rover de prueba en PETG** (`rover_de_prueba_PETG`, más las placas 1 a 6). Sirve para rodar, probar el arranque y caídas de hasta 2 m. No es para lanzarlo de 50 m.
-3. **Piezas de nailon** (`PA12_nailon`). Se mandan a imprimir cuando el rover de prueba ande bien. Las placas 1 a 6 sirven igual: pasan de un rover al otro.
+3. **Piezas de nailon** (`PA11_nailon`). Se mandan a imprimir cuando el rover de prueba ande bien. Las placas 1 a 6 sirven igual: pasan de un rover al otro.
 
 ## Lo que se hace en casa y sí va en el rover final
 | Placa | Material | Gramos | Horas |
 |---|---|---|---|
-| 1. Panal izquierdo, un panal de punta, cuna de arriba | PETG | 46 | 3,2 |
-| 2. Panal derecho, un panal de punta | PETG | 25 | 1,3 |
+| 1. Panal izquierdo, un panal de punta, cuna de arriba | PETG | 45 | 3,1 |
+| 2. Panal derecho, un panal de punta | PETG | 24 | 1,3 |
 | 3. Panal del centro, cuna de abajo | PETG | 38 | 2,6 |
 | 4. Llanta (**imprimir 2 veces**, sin soportes) | TPU 95A | 30 cada una | 5,5 cada una |
 | 5. Cola y tapón del interruptor | TPU 95A | 12 | 1,4 |
@@ -21,8 +21,8 @@ Nada se ha impreso todavía. Los gramos y horas salieron de cortar las placas en
 
 Total: 108 g de PETG y 73 g de TPU. Solo el PETG lleva soportes.
 
-## Lo que se manda a imprimir en nailon PA12 (MJF o SLS)
-Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
+## Lo que se manda a imprimir en nailon PA11 (MJF)
+Está en `PA11_nailon`. El número del final del nombre dice cuántas se piden.
 
 | Archivo | Cantidad | Pieza |
 |---|---|---|
@@ -39,17 +39,24 @@ Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
 | seguro_x2 | 2 | Seguro de la rueda |
 | bloque_argolla_x1 | 1 | Bloque de la argolla |
 
-Son 532 cm³, unos 537 g (532 × 1,01 g/cm³). A 0,275 USD por gramo da 148 USD (537 × 0,275), sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo de 50 m en pasto la pieza que más se estira llega a 8,6 %. Con el nailon que rompe a 9 % casi no sobra nada. Las dos mamparas son distintas: no las pidas repetidas.
+Son 535,5 cm³, unos 562 g (535,5 × 1,05 g/cm³). A 0,30 USD por gramo da 169 USD (562 × 0,30), sin envío ni impuestos.
+
+Al pedirlo:
+- Tiene que ser **PA11 por MJF**. El PA12 rompe antes. El PA11 por SAF tampoco sirve: hacia arriba se estira apenas 11 %.
+- Pide la ficha del proveedor. Debe decir 30 % o más de estiramiento antes de romper, también en Z. En el cálculo de 50 m en pasto la pieza que más se estira llega a 14 %.
+- Tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas.
+- Las dos mamparas son distintas: no las pidas repetidas.
+- Entre las costillas de la rueda queda polvo de nailon, sobre todo cerca del cuello, donde el espacio es de 1,7 mm. Pide que la limpien con aire y revísala con una linterna. Cada gramo cuenta: solo quedan 5 g de margen.
 
 ## Rover de prueba en PETG
 | Placa | Gramos | Horas |
 |---|---|---|
-| 7. Piezas pequeñas (15) | 137 | 12,2 |
-| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 217 cada una | 16,2 cada una |
-| 9. Las dos mamparas | 169 | 16,6 |
-| 10. Cuerpo y un aro | 90 | 7,5 |
+| 7. Piezas pequeñas (15) | 143 | 11,7 |
+| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 218 cada una | 15,3 cada una |
+| 9. Las dos mamparas | 167 | 16,7 |
+| 10. Cuerpo y un aro | 89 | 7,6 |
 
-Total: 830 g con soportes. Junto con las placas 1 a 3 son 938 g de PETG: un rollo de 1 kg alcanza solo si no se repite nada. El rover de prueba queda más pesado que el final.
+Total: 835 g con soportes. Junto con las placas 1 a 3 son 943 g de PETG: un rollo de 1 kg alcanza solo si no se repite nada. El rover de prueba queda más pesado que el final.
 
 ## Ajustes
 - No cambies la posición de las piezas. De ella depende por dónde se parten.

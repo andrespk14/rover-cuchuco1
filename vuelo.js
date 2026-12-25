@@ -48,7 +48,7 @@ export function crearVuelo({S,C,O,mallas,suelo,sol,R}){
   c.hue=new Uint8Array(buf,o,81*81);c.Q=c.q.map(q=>new T.Quaternion(...q));c.P=c.T.map(v=>new T.Vector3(...v));c.S=Int32Array.from(b64i(c.s,Int16Array));for(let i=10;i<c.S.length;i+=10)for(const j of[i,i+1])c.S[j]-=Math.round((c.S[j]-c.S[j-10])/65536)*65536; /* x, y dan la vuelta cada 16,4 m */return c}
  function pone(c){for(const g of GR){const r=window.GOLPES.rej[g],u=U[g];u.uA.value=c.tex[g];u.uL0.value.set(r[0][0],r[1][0],r[2][0]);u.uL1.value.set(r[0][1],r[1][1],r[2][1]);u.uN.value.set(r[0][2],r[1][2],r[2][2],c.nf)}}
  // tiempos de cada capítulo en segundos de pantalla
- const fin=c=>c.mx.at(-1)>20;
+ const fin=c=>c.mx.at(-1)>40;
  function reloj(c){const tr=c.t0/40,vel=Math.max(1,tr/4.6),A=ESPERA+TC,B=A+GOLPE_S,D=B+tr/vel,E=D+(fin(c)?0:(c.ns-c.t0)/40);return{A,B,D,E,vel}}
  const pico=c=>c.F.indexOf(Math.max(...c.F))/(c.F.length-1)*c.tF;
  // instante de pantalla -> qué está pasando
