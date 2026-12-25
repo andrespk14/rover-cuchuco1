@@ -1,8 +1,10 @@
 # Rover CUCHUCO 1 en 3D
 
-Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta. La versión 3 agrega el armado animado en 19 pasos, las 7 etapas de prueba, las caídas calculadas y los archivos de impresión.
+Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta.
 
-Es un diseño: todavía no se ha construido ni probado. Las caídas y la cola salen de cálculos; las demás animaciones son ilustraciones. Ninguna es un ensayo real.
+La versión 4 (25 de diciembre de 2026) está pensada para arrancar sola en cualquier postura: ruedas redondas, argolla que se acuesta y una sola cola. Trae el armado animado en 16 pasos, 7 etapas de prueba, los golpes calculados, los arranques simulados y los riesgos uno por uno. La versión 3 quedó en la carpeta `v3/`.
+
+Es un diseño: todavía no se ha construido ni probado. Los golpes y los arranques salen de cálculos. Un profesor o ingeniero debe revisarlo antes de lanzarlo.
 
 ## Verla en el computador
 La página lee archivos, así que no sirve abrir `index.html` con doble clic. En esta carpeta, con Python instalado:
@@ -11,22 +13,17 @@ La página lee archivos, así que no sirve abrir `index.html` con doble clic. En
 
 Luego se abre http://localhost:8000 en el navegador. Necesita internet, porque carga three.js 0.170.0 desde jsDelivr.
 
-## Publicarla con GitHub Pages
-En el repositorio: Settings, Pages, "Deploy from a branch", rama `main`, carpeta `/ (root)`, Save.
-
 ## Archivos
 - `index.html`: estructura y estilos.
-- `datos.js`: textos, materiales, precios y pasos. Es el archivo que se edita para cambiar la información.
+- `datos.js`: piezas, precios, armado y etapas. Es el archivo que se edita para cambiar la información.
+- `riesgos.js`: riesgos, seguridad, resultados y pines de la electrónica.
 - `panel.js`: pestañas y fichas del panel derecho.
-- `visor.js`: visor 3D.
+- `visor.js` y `suelo.js`: visor 3D, pasto y hueco.
+- `caida.js`: reloj y gráficas del golpe.
 - `rover.json` y `corte.json`: piezas del rover completo y cortado por la mitad.
-- `caida.js`: resultados de cada caída, con gráficas y colores de esfuerzo.
-- `fallas.js`: los diez puntos que pueden fallar, cómo se nota cada uno y cómo prepararse.
-- `suelo.js`: pasto, hueco y tierra de la vista de caída.
-- `vuelos.json`: rebote calculado después del primer golpe (aproximado).
-- `caidas.json`: movimiento, frenada y carga calculados en siete posturas.
-- `esfuerzos.json`: esfuerzo sobre el módulo en cada postura, en PETG y en PA12.
-- `impresion/`: placas 3MF, piezas STL y probetas, con su propio LEEME.
-- `*.mp4` y `*.jpg`: videos y sus portadas.
+- `choques.json` y `choque_*.bin`: el golpe calculado en cinco inclinaciones.
+- `arranques.json`: seis arranques simulados.
+- `impresion/`: piezas STL, placas 3MF, probetas y el rover de prueba en PETG, con su propio LEEME.
+- `programa/arranque/`: borrador del programa de arranque para la ESP32-CAM y su prueba para computador.
 
 El modelo, el código y los textos se hicieron con ayuda de inteligencia artificial (Claude).

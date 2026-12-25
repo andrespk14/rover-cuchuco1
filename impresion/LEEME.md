@@ -1,45 +1,75 @@
-# Cómo imprimir el rover (versión 3)
+# Cómo imprimir el rover (versión 4)
 
-Los tiempos y gramos salieron de cortar las placas en PrusaSlicer 2.7.2 con capa de 0,2 mm, boquilla de 0,4 mm y soportes orgánicos. En otra impresora cambian. Nada se ha impreso todavía.
+Nada se ha impreso todavía. Los gramos y horas salieron de cortar las placas en PrusaSlicer 2.7.2 con boquilla de 0,4 mm; en otra impresora cambian. Las placas son para una cama de 256 × 256 mm.
 
-| Placa | Material | Gramos con soportes | Horas |
+## En qué orden
+1. **Probetas y piezas pequeñas** (`probetas` y placa 7). Se revisan medidas y se escoge el relleno del panal.
+2. **Rover de prueba en PETG** (`rover_de_prueba_PETG`, más las placas 1 a 6). Sirve para rodar, probar el arranque y caídas de hasta 2 m. No es para lanzarlo de 50 m.
+3. **Piezas de nailon** (`PA12_nailon`). Se mandan a imprimir cuando el rover de prueba ande bien. Las placas 1 a 6 sirven igual: pasan de un rover al otro.
+
+## Lo que se hace en casa y sí va en el rover final
+| Placa | Material | Gramos | Horas |
 |---|---|---|---|
-| 1. Cuerpo | PETG | 114 | 10,1 |
-| 2. Módulo derecho, mampara, panal de la puerta, tapas | PETG | 144 | 13,2 |
-| 3. Módulo izquierdo, mampara, un panal de punta, bujes | PETG | 156 | 14,3 |
-| 4. Panal del cuerpo, puerta, perillas | PETG | 92 | 6,7 |
-| 5. Llanta y cola | TPU 95A | 58 | 5,5 |
-| 6. Llanta y cola | TPU 95A | 58 | 5,5 |
-| 7. Cunas del huevo, medios aros, un panal de punta | PETG | 102 | 7,3 |
+| 1. Panal izquierdo, un panal de punta, cuna de arriba | PETG | 46 | 3,2 |
+| 2. Panal derecho, un panal de punta | PETG | 25 | 1,3 |
+| 3. Panal del centro, cuna de abajo | PETG | 38 | 2,6 |
+| 4. Llanta (**imprimir 2 veces**) | TPU 95A | 63 cada una | 9,2 cada una |
+| 5. Cola y tapón del interruptor | TPU 95A | 12 | 1,4 |
+| 6. Lengua de la argolla | TPU 95A | 1 | 0,1 |
 
-Total: 608 g de PETG, 116 g de TPU y unas 63 horas. Alcanza con un rollo de 1 kg de cada uno.
+Total: 109 g de PETG y 138 g de TPU, con soportes.
 
-## Módulos para lanzar de 50 m
-Las placas 2 y 3 traen los módulos en PETG. Sirven para armar, rodar y probar desde poca altura. Para el lanzamiento hay que mandar `STL/modulo_der.stl` y `STL/modulo_izq.stl` a un servicio de SLS en nailon PA12. En PETG no aguantan si el rover cae inclinado.
+## Lo que se manda a imprimir en nailon PA12 (MJF o SLS)
+Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
 
-## Antes de cortar
-- Las placas son para una cama de 256 × 256 mm. Si la impresora es más pequeña, usa las piezas de la carpeta `STL`, que ya vienen acostadas en la posición correcta. La más grande mide 147 mm.
-- No cambies la posición de las piezas: de ella depende por dónde se parten.
-- Soportes: tipo árbol u orgánicos. En el cuerpo van en la boca; en los módulos, debajo de la cara.
-- PETG seco. Si el filamento chasquea al salir, está húmedo y las capas pegan mal.
-
-## Paredes y relleno
-| Pieza | Paredes | Relleno |
+| Archivo | Cantidad | Pieza |
 |---|---|---|
-| Cuerpo | 3 | 100 % |
-| Puerta | 2 | 100 % |
-| Módulos | 3 | 45 % giroide |
-| Mamparas | 3 | 30 % |
-| Bujes y aros | 5 | 100 % |
-| Tapas y llantas y colas | 4 | 100 % |
-| Cunas | 4 | 60 % |
-| Perillas | 3 | 100 % |
-| Panal del cuerpo y de la puerta | **0** | **9 % giroide, 0 capas arriba y abajo** |
-| Panal de las puntas | **0** | **12 % giroide, 0 capas arriba y abajo** |
+| rueda_x2 | 2 | Rueda completa, con punta redonda y costillas |
+| mampara_x2 | 2 | Mampara con tubo y caja |
+| tambor_x1 | 1 | Cuerpo |
+| tapon_x2 | 2 | Tapón con cuello |
+| punta_x2 | 2 | Punta con bulto |
+| aro_refuerzo_x2 | 2 | Aro entre los panales |
+| tapa_pila_x2 | 2 | Tapa de la caja |
+| disco_clic_x2 y leva_x2 | 2 y 2 | Embrague |
+| tapa_motor_x2 | 2 | Tapa de atrás del motor |
+| seguro_x2 | 2 | Seguro de la rueda |
+| bloque_argolla_x1 | 1 | Bloque de la argolla |
 
-Los panales van sin paredes ni tapas. Si el programa les pone una pared, quedan mucho más duros y el huevo recibe más golpe. Las placas ya traen ese ajuste, pero revísalo en la vista previa: se tiene que ver el relleno por fuera.
+Son 483 cm³, unos 488 g. A 0,275 USD por gramo da 134 USD, sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo una costilla llega a 4,5 %.
 
-## Empieza por las probetas
-En `probetas` están los 12 cubos (rellenos de 6, 8, 10 y 12 %) y el centro de un módulo para probar motor, buje y aro. No imprimas el panal grande antes de aplastar los cubos: el relleno del 9 % es un punto de partida.
+## Rover de prueba en PETG
+| Placa | Gramos | Horas |
+|---|---|---|
+| 7. Piezas pequeñas (16) | 128 | 12,4 |
+| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 195 cada una | 13,7 cada una |
+| 9. Las dos mamparas | 171 | 17,1 |
+| 10. Cuerpo y un aro | 87 | 7,3 |
 
-Las piezas `modulo_izq`, `cola_izq` y `mampara_izq` son el espejo de las derechas. Las demás se repiten: 2 llantas, 2 bujes, 2 tapas, 4 medios aros, 2 panales de punta y 2 perillas.
+Total: 775 g con soportes. Junto con las placas 1 a 3 son 884 g de PETG: alcanza justo con un rollo de 1 kg, sin contar repeticiones. El rover de prueba queda más pesado que el final.
+
+## Ajustes
+- No cambies la posición de las piezas. De ella depende por dónde se parten.
+- Panales: **0 paredes, 7 % de relleno giroide, 0 capas arriba y abajo**. Si el programa les pone pared, quedan duros y al huevo le llega más golpe. Revísalo en la vista previa: el relleno se tiene que ver por fuera.
+- Cunas: 2 paredes y 18 % de relleno.
+- TPU: seco, a 20-30 mm/s, 4 paredes y 100 % de relleno.
+- PETG seco. Si chasquea al salir, está húmedo.
+- Quita los soportes con calma en los agujeros de los tornillos y en la ranura del cuello.
+
+## Probetas
+- `cubos_panal_6-8-10-12.3mf`: 12 cubos de 20 mm, tres de cada relleno. Se aplastan entre dos tablas sobre una báscula. El relleno que sirve es el que se aplasta cerca de **21 kg** (0,52 MPa × 400 mm² = 208 N; 208 / 9,81 = 21,2 kg). Es el valor que usé en el cálculo. Si no es el 7 %, cambia el relleno de los panales.
+- Placa 7: mira que el motor entre en el cuello con el dedo, que la leva entre en el eje y que los tornillos M3 muerdan sin rajar.
+- Embrague, ya en nailon: con un lado armado y el motor trabado, cuelga peso a 100 mm del centro. Debe saltar entre 220 y 330 g.
+
+## Tornillos (todos M3)
+| Medida | Cantidad | Dónde |
+|---|---|---|
+| M3 × 25 avellanado | 8 | Seguros de las ruedas |
+| M3 × 14 con arandela | 8 | Tapones a las mamparas |
+| M3 × 12 avellanado | 6 | Puntas |
+| M3 × 8 avellanado | 8 | Cuerpo a las mamparas |
+| M3 × 8 | 4 | Tapas de los motores |
+| M3 × 10 | 2 | Tapas de las cajas |
+| M3 × 25 | 2 | Gozne de la argolla (con tuerca de seguridad) y cola |
+
+Un profesor o ingeniero debe revisar el rover armado antes de lanzarlo.
