@@ -1,9 +1,9 @@
 """Malla de cascaras del rover v4 en formato .cdb (ANSYS External Model). mm, t, s, MPa. uso: cdb.py ANGULO salida.cdb"""
-import sys,json;sys.path.insert(0,'/home/user/v4/ch')
-import os;os.chdir('/home/user/v4/ch')
+import sys,json;sys.path.insert(0,'/home/user/v4/ch2')
+import os;os.chdir('/home/user/v4/ch2')
 from rov4 import *
 from rov import _anillo
-a=float(sys.argv[1]);s=Rover3(ang=a,**json.load(open('base6.json')));nsh=s.nsh;X=s.X.copy();Q=s.Q;c=s.c;t=s.t;nom=s.m.nom
+a=float(sys.argv[1]);s=Rover3(ang=a,**json.load(open('base9.json')));nsh=s.nsh;X=s.X.copy();Q=s.Q;c=s.c;t=s.t;nom=s.m.nom
 # nucleo macizo que hace de huevo con su cuna (100 g): mismo contorno interior que el panal
 Xh,Hh,_=_anillo(ri=6.,ro=26.2,L=32.,nr=4,nth=48,nx=12)
 if vol(Xh,Hh)[0]<0:Hh=Hh[:,[4,5,6,7,0,1,2,3]]
