@@ -1,5 +1,7 @@
 # Cómo imprimir el rover (versión 4)
 
+**Cambio del 25 de diciembre:** la rueda, la llanta y las dos mamparas son nuevas. ANSYS mostró que la rueda anterior se partía al caer de 50 m en pasto. No uses los archivos viejos de esas piezas.
+
 Nada se ha impreso todavía. Los gramos y horas salieron de cortar las placas en PrusaSlicer 2.7.2 con boquilla de 0,4 mm; en otra impresora cambian. Las placas son para una cama de 256 × 256 mm.
 
 ## En qué orden
@@ -13,11 +15,11 @@ Nada se ha impreso todavía. Los gramos y horas salieron de cortar las placas en
 | 1. Panal izquierdo, un panal de punta, cuna de arriba | PETG | 46 | 3,2 |
 | 2. Panal derecho, un panal de punta | PETG | 25 | 1,3 |
 | 3. Panal del centro, cuna de abajo | PETG | 38 | 2,6 |
-| 4. Llanta (**imprimir 2 veces**) | TPU 95A | 57 cada una | 8,3 cada una |
+| 4. Llanta (**imprimir 2 veces**, sin soportes) | TPU 95A | 30 cada una | 5,5 cada una |
 | 5. Cola y tapón del interruptor | TPU 95A | 12 | 1,4 |
 | 6. Lengua de la argolla | TPU 95A | 1 | 0,1 |
 
-Total: 108 g de PETG y 127 g de TPU, con soportes.
+Total: 108 g de PETG y 73 g de TPU. Solo el PETG lleva soportes.
 
 ## Lo que se manda a imprimir en nailon PA12 (MJF o SLS)
 Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
@@ -37,23 +39,23 @@ Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
 | seguro_x2 | 2 | Seguro de la rueda |
 | bloque_argolla_x1 | 1 | Bloque de la argolla |
 
-Son 505 cm³, unos 510 g (505 × 1,01 g/cm³). A 0,275 USD por gramo da 140 USD (510 × 0,275), sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo de 50 m en pasto la pieza que más se estira llega a 4,3 %, y en suelo firme a 14,2 %. Las dos mamparas son distintas: no las pidas repetidas.
+Son 532 cm³, unos 537 g (532 × 1,01 g/cm³). A 0,275 USD por gramo da 148 USD (537 × 0,275), sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo de 50 m en pasto la pieza que más se estira llega a 8,6 %. Con el nailon que rompe a 9 % casi no sobra nada. Las dos mamparas son distintas: no las pidas repetidas.
 
 ## Rover de prueba en PETG
 | Placa | Gramos | Horas |
 |---|---|---|
 | 7. Piezas pequeñas (15) | 137 | 12,2 |
-| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 204 cada una | 15,2 cada una |
-| 9. Las dos mamparas | 157 | 15,7 |
+| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 217 cada una | 16,2 cada una |
+| 9. Las dos mamparas | 169 | 16,6 |
 | 10. Cuerpo y un aro | 90 | 7,5 |
 
-Total: 792 g con soportes. Junto con las placas 1 a 3 son 900 g de PETG: alcanza justo con un rollo de 1 kg, sin contar repeticiones. El rover de prueba queda más pesado que el final.
+Total: 830 g con soportes. Junto con las placas 1 a 3 son 938 g de PETG: un rollo de 1 kg alcanza solo si no se repite nada. El rover de prueba queda más pesado que el final.
 
 ## Ajustes
 - No cambies la posición de las piezas. De ella depende por dónde se parten.
 - Panales: **0 paredes, 7 % de relleno giroide, 0 capas arriba y abajo**. Si el programa les pone pared, quedan duros y al huevo le llega más golpe. Revísalo en la vista previa: el relleno se tiene que ver por fuera.
 - Cunas: 2 paredes y 18 % de relleno.
-- TPU: seco, a 20-30 mm/s, 4 paredes y 100 % de relleno.
+- TPU: seco, a 20-30 mm/s, 4 paredes y 100 % de relleno. La llanta va sin soportes y con el ventilador al máximo: el borde de arriba de cada ventana es un puente de 11,5 mm y puede quedar un poco colgado. No importa, porque queda pegado contra la rueda.
 - PETG seco. Si chasquea al salir, está húmedo.
 - Quita los soportes con calma en los agujeros de los tornillos y en la ranura del cuello.
 

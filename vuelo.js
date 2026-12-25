@@ -1,7 +1,8 @@
 // La caída completa: lo sueltan a 50 m, pega en cámara lenta, rebota y arranca.
 // El golpe viene de un cálculo de choque (golpes/*.gz) y el rebote de una simulación de física (golpes.json).
 import * as T from 'three';
-const G=9.81,H0=50,TC=Math.sqrt(2*H0/G),Z0=-73.4,ESPERA=1.1,GOLPE_S=8,mezcla=(a,b,f)=>a+(b-a)*f,suave=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+// Cae con aire: de punta es lo más rápido que puede ir (velocidad límite 63 m/s), y llega a 29,5 m/s
+const G=9.81,H0=50,VL=Math.sqrt(3976),TC=VL/G*Math.acosh(Math.exp(G*H0/VL**2)),baja=t=>VL*VL/G*Math.log(Math.cosh(G*t/VL)),rapidez=t=>VL*Math.tanh(G*t/VL),Z0=-73.4,ESPERA=1.1,GOLPE_S=8,mezcla=(a,b,f)=>a+(b-a)*f,suave=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 const b64i=(s,Q)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Q(u.buffer)};
 const GR=['rueda_d','rueda_i','cuerpo'],EJE=/^(rueda|llanta|punta|disco_clic|leva|t_punta)_/,CUNA=/^(cuna|huevo)/;
 export const grupoDe=n=>CUNA.test(n)?'':EJE.test(n)?(n.includes('_der')?'rueda_d':'rueda_i'):'cuerpo';
@@ -52,8 +53,8 @@ export function crearVuelo({S,C,O,mallas,suelo,sol,R}){
  // instante de pantalla -> qué está pasando
  function donde(c,s){const r=reloj(c),p=pico(c),t1=c.t.at(-1);
   if(s<ESPERA)return{cap:0,t:0,alto:H0,v:0,quieto:true,r};
-  if(s<r.A){const t=s-ESPERA;return{cap:0,t,alto:H0-G*t*t/2,v:G*t,r}}
-  if(s<r.B){const x=(s-r.A)/GOLPE_S,t=x<.52?p*(x/.52):x<.64?p:p+(t1-p)*(x-.64)/.36;return{cap:1,t,pico:p,alto:0,v:31.3,r}}
+  if(s<r.A){const t=s-ESPERA;return{cap:0,t,alto:H0-baja(t),v:rapidez(t),r}}
+  if(s<r.B){const x=(s-r.A)/GOLPE_S,t=x<.52?p*(x/.52):x<.64?p:p+(t1-p)*(x-.64)/.36;return{cap:1,t,pico:p,alto:0,v:29.5,r}}
   if(s<r.D){return{cap:2,t:(s-r.B)*r.vel,r}}return{cap:3,t:s-r.D,r}}
  const va=new T.Vector3(),qa=new T.Quaternion(),M=new T.Matrix4(),I=new T.Matrix4(),uno=new T.Vector3(1,1,1),q0=new T.Quaternion(),cen=new T.Vector3(),pun=new T.Vector3(),GZ=new T.Vector3(-8.5,0,67.5),rx=a=>new T.Matrix4().makeRotationX(a),vuelta=(a,b,f)=>{let d=b-a;d-=Math.round(d/6.2832)*6.2832;return a+d*f};
  const gira=an=>new T.Matrix4().makeTranslation(GZ.x,GZ.y,GZ.z).multiply(new T.Matrix4().makeRotationY(an*Math.PI/180)).multiply(new T.Matrix4().makeTranslation(-GZ.x,-GZ.y,-GZ.z));
