@@ -43,7 +43,7 @@ export function crearVuelo({S,C,O,mallas,suelo,sol,R}){
  async function trae(c){if(c.tex)return c;bajadas[c.n+c.a]??=(async()=>{const r=await fetch(`golpes/${c.n}_${c.a}.gz`);if(!r.ok)throw Error('golpe');const b=new Uint8Array(await r.arrayBuffer());return b[0]===31&&b[1]===139?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b.buffer})();
   let buf;try{buf=await bajadas[c.n+c.a]}catch(e){delete bajadas[c.n+c.a];throw e}if(c.tex)return c;let o=0;const rej=window.GOLPES.rej;c.tex={};
   for(const g of GR){const r=rej[g],n=r[0][2]*r[1][2]*r[2][2]*4*c.nf,p=new Int16Array(buf,o,n),h=new Uint16Array(n);o+=n*2;for(let i=0;i<n;i++)h[i]=T.DataUtils.toHalfFloat(i%4===3?p[i]/8000:p[i]/200);const t=new T.Data3DTexture(h,r[0][2],r[1][2],r[2][2]*c.nf);t.format=T.RGBAFormat;t.type=T.HalfFloatType;t.minFilter=t.magFilter=T.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;c.tex[g]=t}
-  c.hue=new Uint8Array(buf,o,81*81);c.Q=c.q.map(q=>new T.Quaternion(...q));c.P=c.T.map(v=>new T.Vector3(...v));c.S=b64i(c.s,Int16Array);return c}
+  c.hue=new Uint8Array(buf,o,81*81);c.Q=c.q.map(q=>new T.Quaternion(...q));c.P=c.T.map(v=>new T.Vector3(...v));c.S=Int32Array.from(b64i(c.s,Int16Array));for(let i=10;i<c.S.length;i+=10)for(const j of[i,i+1])c.S[j]-=Math.round((c.S[j]-c.S[j-10])/65536)*65536; /* x, y dan la vuelta cada 16,4 m */return c}
  function pone(c){for(const g of GR){const r=window.GOLPES.rej[g],u=U[g];u.uA.value=c.tex[g];u.uL0.value.set(r[0][0],r[1][0],r[2][0]);u.uL1.value.set(r[0][1],r[1][1],r[2][1]);u.uN.value.set(r[0][2],r[1][2],r[2][2],c.nf)}}
  // tiempos de cada capítulo en segundos de pantalla
  const fin=c=>c.mx.at(-1)>20;
