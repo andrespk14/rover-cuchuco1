@@ -13,11 +13,11 @@ Nada se ha impreso todavía. Los gramos y horas salieron de cortar las placas en
 | 1. Panal izquierdo, un panal de punta, cuna de arriba | PETG | 46 | 3,2 |
 | 2. Panal derecho, un panal de punta | PETG | 25 | 1,3 |
 | 3. Panal del centro, cuna de abajo | PETG | 38 | 2,6 |
-| 4. Llanta (**imprimir 2 veces**) | TPU 95A | 63 cada una | 9,2 cada una |
+| 4. Llanta (**imprimir 2 veces**) | TPU 95A | 57 cada una | 8,3 cada una |
 | 5. Cola y tapón del interruptor | TPU 95A | 12 | 1,4 |
 | 6. Lengua de la argolla | TPU 95A | 1 | 0,1 |
 
-Total: 109 g de PETG y 138 g de TPU, con soportes.
+Total: 108 g de PETG y 127 g de TPU, con soportes.
 
 ## Lo que se manda a imprimir en nailon PA12 (MJF o SLS)
 Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
@@ -25,28 +25,29 @@ Está en `PA12_nailon`. El número del final del nombre dice cuántas se piden.
 | Archivo | Cantidad | Pieza |
 |---|---|---|
 | rueda_x2 | 2 | Rueda completa, con punta redonda y costillas |
-| mampara_x2 | 2 | Mampara con tubo y caja |
+| mampara_der_bateria_x1 | 1 | Mampara derecha, con tubo y caja de la batería |
+| mampara_izq_sensores_x1 | 1 | Mampara izquierda, con tubo; lleva los sensores |
 | tambor_x1 | 1 | Cuerpo |
 | tapon_x2 | 2 | Tapón con cuello |
 | punta_x2 | 2 | Punta con bulto |
 | aro_refuerzo_x2 | 2 | Aro entre los panales |
-| tapa_pila_x2 | 2 | Tapa de la caja |
+| tapa_pila_x1 | 1 | Tapa de la caja de la batería |
 | disco_clic_x2 y leva_x2 | 2 y 2 | Embrague |
 | tapa_motor_x2 | 2 | Tapa de atrás del motor |
 | seguro_x2 | 2 | Seguro de la rueda |
 | bloque_argolla_x1 | 1 | Bloque de la argolla |
 
-Son 483 cm³, unos 488 g. A 0,275 USD por gramo da 134 USD, sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo una costilla llega a 4,5 %.
+Son 505 cm³, unos 510 g (505 × 1,01 g/cm³). A 0,275 USD por gramo da 140 USD (510 × 0,275), sin envío ni impuestos. Pide la pieza tal como sale de la máquina o teñida, sin alisado químico: el alisado cambia las medidas. Pregunta cuánto se estira su nailon antes de romper: 12 % o más es lo que conviene, porque en el cálculo de 50 m en pasto la pieza que más se estira llega a 4,3 %, y en suelo firme a 13,3 %. Las dos mamparas son distintas: no las pidas repetidas.
 
 ## Rover de prueba en PETG
 | Placa | Gramos | Horas |
 |---|---|---|
-| 7. Piezas pequeñas (16) | 128 | 12,4 |
-| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 195 cada una | 13,7 cada una |
-| 9. Las dos mamparas | 171 | 17,1 |
-| 10. Cuerpo y un aro | 87 | 7,3 |
+| 7. Piezas pequeñas (15) | 137 | 12,2 |
+| 8. Rueda (**imprimir 2 veces**, capa de 0,28 mm) | 204 cada una | 15,2 cada una |
+| 9. Las dos mamparas | 157 | 15,7 |
+| 10. Cuerpo y un aro | 90 | 7,5 |
 
-Total: 775 g con soportes. Junto con las placas 1 a 3 son 884 g de PETG: alcanza justo con un rollo de 1 kg, sin contar repeticiones. El rover de prueba queda más pesado que el final.
+Total: 792 g con soportes. Junto con las placas 1 a 3 son 900 g de PETG: alcanza justo con un rollo de 1 kg, sin contar repeticiones. El rover de prueba queda más pesado que el final.
 
 ## Ajustes
 - No cambies la posición de las piezas. De ella depende por dónde se parten.
@@ -65,11 +66,11 @@ Total: 775 g con soportes. Junto con las placas 1 a 3 son 884 g de PETG: alcanza
 | Medida | Cantidad | Dónde |
 |---|---|---|
 | M3 × 25 avellanado | 8 | Seguros de las ruedas |
-| M3 × 14 con arandela | 8 | Tapones a las mamparas |
+| M3 × 16 con arandela | 8 | Tapones a las mamparas |
 | M3 × 12 avellanado | 6 | Puntas |
 | M3 × 8 avellanado | 8 | Cuerpo a las mamparas |
 | M3 × 8 | 4 | Tapas de los motores |
-| M3 × 10 | 2 | Tapas de las cajas |
+| M3 × 10 | 1 | Tapa de la caja de la batería |
 | M3 × 25 | 2 | Gozne de la argolla (con tuerca de seguridad) y cola |
 
 Un profesor o ingeniero debe revisar el rover armado antes de lanzarlo.
