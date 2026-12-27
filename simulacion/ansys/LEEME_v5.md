@@ -3,7 +3,7 @@
 El v5 tiene un tubo de nailon con el huevo en el centro, y encima dos ruedas macizas de espuma EPP. Interesa saber si ANSYS confirma tres cosas a 50 m en tierra dura: cuánto se estira el nailon, qué fuerza le llega al huevo y hasta dónde se aplasta la espuma.
 
 ## Archivos
-- `v5_0.zip`, `v5_45.zip`, `v5_90.zip`: malla en `.cdb` con el rover ya inclinado 0° (de lado), 45° y 90° (de punta). Unidades mm, t, s, MPa. 68 499 nodos y 60 180 elementos, menos que el límite de la licencia Student.
+- `v5_0.zip`, `v5_45.zip`, `v5_90.zip`: malla en `.cdb` con el rover ya inclinado 0° (de lado), 45° y 90° (de punta). Unidades mm, t, s, MPa. 68 459 nodos y 60 140 elementos, menos que el límite de la licencia Student.
 - `cdb5.py`: el programa que hizo las mallas.
 
 ## Qué trae el .cdb
@@ -17,10 +17,12 @@ El v5 tiene un tubo de nailon con el huevo en el centro, y encima dos ruedas mac
 | HUEVO | SOLID185 | Huevo con su cáscara de PETG: elipsoide de 75 g |
 | SUELO | SOLID185 | Bloque de 440 x 440 x 100 mm |
 
-Peso del rover en esta malla: 931 g con huevo. Es el peor caso, con los pesos que mandó electrónica el 27 de diciembre: el dibujo da entre 809 y 868 g sin huevo.
+Cambio del 27 de diciembre (tarde): entran 3 baterías 18650 de 65 mm. El tubo lleva por dentro rebajes para sus esquinas (ahí la pared queda de 2,1 mm) y los puentes de cada punta cambiaron de sitio.
+
+Peso del rover en esta malla: 956 g con huevo y cáscara, es decir cerca de 900 g sin huevo, que es el límite del reglamento. El dibujo da 813 g; con los pesos de catálogo de electrónica, 886 g.
 
 ## Al importar
-En External Model, escoger las unidades **Metric (tonne, mm, s)**. Revisar que el rover pese 931 g. Si no da eso, no correr todavía.
+En External Model, escoger las unidades **Metric (tonne, mm, s)**. Revisar que el rover pese 956 g. Si no da eso, no correr todavía.
 
 ## Materiales
 | Material | E (MPa) | Poisson | Plasticidad |
@@ -49,6 +51,12 @@ Densidades: las del archivo.
 | 0,92 | 9,22 |
 
 De dónde sale: datos de fichas de EPP de 30 y 45 g/L a 25, 50 y 75 % de compresión, interpolados a 33 g/L y multiplicados por 1,45 por la velocidad del golpe. Por encima de 75 % no hay dato de ficha: esa parte es una suposición del programa.
+
+Cómo usarla:
+- Entre 0 y 5 %, poner 0,22 MPa constante.
+- Si solo caben 10 puntos, quitar el de 84 %.
+- Por encima de 92 %, seguir la última pendiente. Decir en el informe qué parte de la espuma pasó de 75 % y de 92 %, y no borrar elementos por compresión.
+- El suelo va en 2,2 MPa. Las corridas de la rueda de nailon usaron 1,1 MPa: la fuerza del suelo y la del huevo no se pueden comparar con esas, solo con el cálculo propio de este diseño.
 
 ## Condiciones
 1. Velocidad inicial de todo el rover (ROVER_NODOS): -29 500 mm/s en Z. El suelo quieto.

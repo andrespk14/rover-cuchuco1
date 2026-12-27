@@ -3,7 +3,7 @@ import sys,os,json,numpy as np
 sys.path.insert(0,'/home/user/v4/enf');os.chdir('/home/user/v4/enf')
 import n6s
 a=float(sys.argv[1]);nth=60
-kw=json.load(open('v5_33.json'));r=n6s.corre(0.,'dura',**{**kw,'solo':1,'gir':1e-6});X=r['X'];H=r['H'];nb=r['nb'];SQ=r['SQ'];St=r['St'];Sc=r['Sc'];ex=r['ex'];ms=r['ms']
+kw=json.load(open('v5b.json'));r=n6s.corre(0.,'dura',**{**kw,'solo':1,'gir':1e-6});X=r['X'];H=r['H'];nb=r['nb'];SQ=r['SQ'];St=r['St'];Sc=r['Sc'];ex=r['ex'];ms=r['ms']
 def vol(P,E):
     XI=np.array([(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)],float);return 8*np.linalg.det(np.einsum('ki,ekj->eij',XI,P[E])/8)
 def orden(P,E):
