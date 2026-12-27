@@ -3,13 +3,13 @@ import * as T from 'three';
 const N=161,L=480,D=L/(N-1),Z0=-73.4,G=9.81e-3;
 let semilla=7;const az=()=>(semilla=(semilla*16807)%2147483647)/2147483647;
 export function crearSuelo(S,tex){
- const u={uOff:{value:new T.Vector2()},uC:{value:new T.Vector2()},uF:{value:new T.Vector2(900,2600)},uH:{value:null},uK:{value:1},uS:{value:0},uCan:{value:0}};
+ const u={uOff:{value:new T.Vector2()},uC:{value:new T.Vector2()},uF:{value:new T.Vector2(900,2600)},uH:{value:null},uK:{value:1},uS:{value:0},uCe:{value:0},uCan:{value:0}};
  const gr=new T.Group();S.add(gr);
  const mat=new T.MeshStandardMaterial({map:tex,roughness:1,transparent:true});
  mat.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float hueco;varying float vH;varying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvH=hueco;vW=(modelMatrix*vec4(transformed,1.)).xyz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vH;varying vec3 vW;uniform vec2 uOff,uC,uF;uniform float uS,uCan;float raya(float d){float w=fwidth(d)*.7+1.;return 1.-smoothstep(60.-w*.2,60.+w,abs(d));}').replace('#include <map_fragment>',`vec2 q=vW.xy+uOff;vec3 a=texture2D(map,q/208.).rgb,b=texture2D(map,q.yx/1370.).rgb;float l=dot(a,vec3(.33));float le=smoothstep(6000.,30000.,distance(vW.xy,cameraPosition.xy)+abs(cameraPosition.z));a=mix(a,vec3(.115,.225,.06),le);l=mix(l,.14,le);
-   vec3 pas=a*(.62+b.g*2.1),tie=vec3(.17,.105,.06)*(.45+l*5.);float fr=mod(floor((vW.x+66500.)/5250.),2.);pas*=mix(1.,.86+.24*fr,uCan);vec3 c1=texture2D(map,q/9000.).rgb;pas*=mix(1.,.7+c1.g*1.1,uCan);vec3 sec=vec3(.36,.25,.14)*(.55+l*3.2)*(.75+c1.g);pas=mix(pas,sec,uS*(.86+.14*b.g));tie=mix(tie,vec3(.27,.17,.09)*(.5+l*4.),uS);
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vH;varying vec3 vW;uniform vec2 uOff,uC,uF;uniform float uS,uCan,uCe;float raya(float d){float w=fwidth(d)*.7+1.;return 1.-smoothstep(60.-w*.2,60.+w,abs(d));}').replace('#include <map_fragment>',`vec2 q=vW.xy+uOff;vec3 a=texture2D(map,q/208.).rgb,b=texture2D(map,q.yx/1370.).rgb;float l=dot(a,vec3(.33));float le=smoothstep(6000.,30000.,distance(vW.xy,cameraPosition.xy)+abs(cameraPosition.z));a=mix(a,vec3(.115,.225,.06),le);l=mix(l,.14,le);
+   vec3 pas=a*(.62+b.g*2.1),tie=vec3(.17,.105,.06)*(.45+l*5.);float fr=mod(floor((vW.x+66500.)/5250.),2.);pas*=mix(1.,.86+.24*fr,uCan);vec3 c1=texture2D(map,q/9000.).rgb;pas*=mix(1.,.7+c1.g*1.1,uCan);vec3 sec=vec3(.36,.25,.14)*(.55+l*3.2)*(.75+c1.g);pas=mix(pas,sec,uS*(.86+.14*b.g));if(uCe>.5){vec2 jt=abs(fract(q/3000.+.23)-.5)*3000.,wj=fwidth(q)*1.2+7.;float jn=1.-min(smoothstep(0.,wj.x,1500.-jt.x),smoothstep(0.,wj.y,1500.-jt.y));pas=vec3(.40,.40,.385)*(.82+l*.75+c1.g*.35)*mix(1.,.45,jn);}tie=mix(tie,vec3(.27,.17,.09)*(.5+l*4.),uS);
    if(uCan>.5){vec2 P=vW.xy+vec2(14000.,8000.);vec2 w=abs(P);float r=length(P),li=0.;if(w.x<52560.&&w.y<34060.)li=max(max(raya(w.x-52500.),raya(w.y-34000.)),max(raya(P.x),max(raya(r-9150.),max(raya(w.x-36000.)*step(w.y,20160.),raya(w.y-20160.)*step(36000.,w.x)))));li=max(li,1.-smoothstep(150.,170.,length(P-vec2(0.,2600.))));pas=mix(pas,vec3(.86),li*.85);}
    diffuseColor.rgb*=mix(pas,tie,smoothstep(.12,.75,vH+(l-.17)*1.2*step(.01,vH)));diffuseColor.a*=1.-smoothstep(uF.x,uF.y,distance(vW.xy,uC));`)};
  // cuadro fino en el centro y cuatro tiras alrededor
@@ -53,7 +53,7 @@ export function crearSuelo(S,tex){
  return{u,mat,hojas,gr,huella,pisa,off:u.uOff.value,
   alto(x,y){const ix=Math.round((x+H)/D),iy=Math.round((H-y)/D);return ix<0||iy<0||ix>=N||iy>=N?0:ht[iy*N+ix]},
   // hueco liso, como el del golpe, para la vista de arranque
-  hueco(p){if(p===hondo)return;hondo=p;caso=null;limpia();if(p)for(let y=0;y<N;y++)for(let x=0;x<N;x++){const r=Math.hypot(x*D-H,H-y*D);ht[y*N+x]=-p*Math.exp(-Math.pow(r/120,4));if(ht[y*N+x]>-.2)ht[y*N+x]=0}levanta(p?0:1);tm.visible=false},
+  hueco(p){tm.visible=false;if(p===hondo)return;hondo=p;caso=null;limpia();if(p)for(let y=0;y<N;y++)for(let x=0;x<N;x++){const r=Math.hypot(x*D-H,H-y*D);ht[y*N+x]=-p*Math.exp(-Math.pow(r/120,4));if(ht[y*N+x]>-.2)ht[y*N+x]=0}levanta(p?0:1);tm.visible=false},
   // deja el suelo como está en el instante t (ms) del golpe; c=null lo deja plano
   mueve(c,t,x=0,y=0,lejos=1){if(c&&hondo)hondo=0;u.uC.value.set(x,y);u.uF.value.set(700*lejos,2300*lejos);if(!c){if(caso||hondo){caso=null;hondo=0;limpia();levanta()}tm.visible=false;return}
    if(c!==caso)prepara(c);const k=cual(c,t);if(k<hecho){limpia();if(k<0)levanta()}if(k>hecho&&k>=0){for(let i=hecho+1;i<=k;i++)pon(i);hecho=k;levanta()}

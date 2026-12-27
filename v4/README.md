@@ -1,0 +1,33 @@
+# Rover CUCHUCO 1 en 3D
+
+**Esta es la versión 4, que ya fue reemplazada. La versión 5 está en la carpeta de arriba.**
+
+Página web interactiva del rover del equipo DeTerrA 2027 (CanSat con huevo). Se puede girar, abrir, cortar por la mitad y separar en piezas. Al tocar una pieza se ve su material, cómo se hace y cuánto cuesta.
+
+La versión 4 (25 de diciembre de 2026) está pensada para arrancar sola en cualquier postura: ruedas redondas, argolla que se acuesta y una sola cola. Trae la caída completa desde 50 m (el dron lo suelta, pega en cámara lenta, rebota y arranca) con 32 choques calculados para escoger, el armado animado en 16 pasos, 7 etapas de prueba, los riesgos uno por uno y la explicación de las baterías. La versión 3 quedó en la carpeta `../v3/`.
+
+Es un diseño: todavía no se ha construido ni probado. Los golpes y los arranques salen de cálculos. Un profesor o ingeniero debe revisarlo antes de lanzarlo.
+
+## Verla en el computador
+La página lee archivos, así que no sirve abrir `index.html` con doble clic. En esta carpeta, con Python instalado:
+
+    python -m http.server 8000
+
+Luego se abre http://localhost:8000 en el navegador. Necesita internet, porque carga three.js 0.170.0 desde jsDelivr.
+
+## Archivos
+- `index.html`: estructura y estilos.
+- `datos.js`: piezas, precios, armado y etapas. Es el archivo que se edita para cambiar la información.
+- `riesgos.js`: riesgos, seguridad, resultados y pines de la electrónica.
+- `panel.js`: pestañas y fichas del panel derecho.
+- `visor.js` y `suelo.js`: visor 3D, pasto y hueco.
+- `vuelo.js`: la caída completa en 3D.
+- `caida.js`: tabla de casos y tablero de la caída.
+- `rover.json` y `corte.json`: piezas del rover completo y cortado por la mitad.
+- `golpes.json` y `golpes/`: los 32 choques desde 50 m, en 4 suelos y 8 inclinaciones, con su rebote y su arranque.
+- `arranques.json`: seis arranques simulados.
+- `impresion/`: piezas STL, placas 3MF, probetas y el rover de prueba en PETG, con su propio LEEME.
+- `simulacion/ansys/`: modelo del choque para repetirlo en ANSYS.
+- `programa/arranque/`: borrador del programa para la ESP32-CAM. `prueba.cpp` revisa la lógica y `cancha.cpp` lo hace buscar una meta, los dos en el computador.
+
+El modelo, el código y los textos se hicieron con ayuda de inteligencia artificial (Claude).
