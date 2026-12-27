@@ -61,7 +61,8 @@ Cómo usarla:
 ## Condiciones
 1. Velocidad inicial de todo el rover (ROVER_NODOS): -29 500 mm/s en Z. El suelo quieto.
 2. BASE_SUELO fija. La cara de arriba del suelo está en z = 0 y el rover arranca 1 mm por encima.
-3. Contacto entre cuerpos con roce 0,2 y del rover contra el suelo con roce 0,5. La rueda gira sobre el tubo: ESPUMA contra TUBO es solo contacto. RELLENO contra HUEVO y contra TUBO también. COPA pegada a ESPUMA (comparten nodos).
+3. Contacto entre cuerpos con roce 0,2 y del rover contra el suelo con roce 0,5. RELLENO contra HUEVO y contra TUBO también. COPA pegada a ESPUMA (comparten nodos).
+   Simplificación: en esta malla la espuma comparte nodos con el TUBO y la TAPA, igual que en el cálculo propio, y arranca en el plano medio del tubo. En el rover va pegada a una manga de nailon de 1,2 mm que gira sobre el tubo. Decirlo en el informe: el tubo puede salir algo más rígido que en la realidad.
 4. Tiempo final 0,004 s. Dejar libre un procesador del equipo.
 5. Primero correr 0,0002 s y revisar que no explote y que el error de energía sea menor de 10 %. Si la espuma se voltea al aplastarse mucho, activar erosión solo por paso de tiempo mínimo y decirlo en el informe.
 

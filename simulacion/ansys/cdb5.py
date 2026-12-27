@@ -16,15 +16,15 @@ def anillo(A,B,nl):         # solido de revolucion entre dos meridianos con los 
             for k in range(nth):t=2*np.pi*k/nth;P.append((q[0],q[1]*np.sin(t),q[1]*np.cos(t)))
     E=[(g(i,j,k),g(i+1,j,k),g(i+1,j+1,k),g(i,j+1,k),g(i,j,k+1),g(i+1,j,k+1),g(i+1,j+1,k+1),g(i,j+1,k+1)) for i in range(nl) for j in range(n-1) for k in range(nth)]
     P=np.array(P);E,v=orden(P,np.array(E,np.int64));return P,E,v
-ea,eb=30.9,24.65;RI,XB=39.1,48.6;R0=13.8
+ea,eb=30.9,24.65;RI,XB=39.1,45.1;R0=13.8
 f0=np.arcsin(5./eb);fi=np.linspace(f0,np.pi-f0,33);el=np.c_[ea*np.cos(fi),eb*np.sin(fi)]
 # contorno de afuera del relleno: mampara - tubo - mampara
 bo=[]
 for c_,s_ in zip(np.cos(fi)*ea,np.sin(fi)*eb):
-    k=min(XB/abs(c_) if abs(c_)>1e-9 else 9e9,RI/s_);bo.append((c_*k,s_*k))
+    k=min(XB/abs(c_) if abs(c_)>1e-9 else 9e9,RI/s_);k=min(k,37.9/s_) if abs(c_*k)<22.5 else k;bo.append((c_*k,s_*k))
 bo=np.array(bo);m=np.abs(bo[:,0])>XB-1e-6;bo[m,1]=np.maximum(bo[m,1],0)
 hueco=bo[:,1]<R0            # frente a la tapa del motor no hay relleno: se quita la ultima capa
-Pg,Eg,vg=anillo(el,bo,6);ce=Pg[Eg].mean(1);q=~((np.abs(ce[:,0])>44)&(np.hypot(ce[:,1],ce[:,2])<R0));Eg,vg=Eg[q],vg[q]
+Pg,Eg,vg=anillo(el,bo,6);ce=Pg[Eg].mean(1);q=~((np.abs(ce[:,0])>41.5)&(np.hypot(ce[:,1],ce[:,2])<R0));Eg,vg=Eg[q],vg[q]
 Pe,Ee,ve=anillo(el*.35,el,4)
 c,s_=np.cos(np.radians(a)),np.sin(np.radians(a));Ro=np.array([[c,0,s_],[0,1,0],[-s_,0,c]])
 cuerpo=[X@Ro.T,Pg@Ro.T,Pe@Ro.T];z=min(P[:,2].min() for P in cuerpo[:1])
@@ -34,7 +34,7 @@ Xs=np.array([(x+x0,y,z_) for z_ in hz for y in gx for x in gx]);ix=lambda i,j,k:
 Es=np.array([(ix(i,j,k),ix(i+1,j,k),ix(i+1,j+1,k),ix(i,j+1,k),ix(i,j,k+1),ix(i+1,j,k+1),ix(i+1,j+1,k+1),ix(i,j+1,k+1)) for k in range(len(hz)-1) for j in range(n) for i in range(n)])
 of=np.cumsum([0,len(X),len(Pg),len(Pe)]);ALL=np.r_[cuerpo[0],cuerpo[1],cuerpo[2],Xs]
 # masas pegadas: van a la densidad de la pieza que las lleva
-nom=['TUBO','MAMPARA','TAPA','COLUMNA'];dens=[];visto=np.zeros(len(X),bool);fis=[];ext=[]
+nom=['TUBO','MAMPARA','TAPA','COLUMNA'];print('relleno: x max',np.abs(Pg[:,0]).max().round(2),'radio max en el centro',np.hypot(Pg[:,1],Pg[:,2])[np.abs(Pg[:,0])<20].max().round(2));dens=[];visto=np.zeros(len(X),bool);fis=[];ext=[]
 from modelo import *
 d1=X[SQ[:,2]]-X[SQ[:,0]];d2=X[SQ[:,3]]-X[SQ[:,1]];ar=np.linalg.norm(np.cross(d1,d2),axis=1)/2
 for i in range(4):
