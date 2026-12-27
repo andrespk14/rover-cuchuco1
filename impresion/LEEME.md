@@ -2,7 +2,7 @@
 
 Nada se ha impreso todavía. Los gramos y las horas salieron de cortar las placas en PrusaSlicer 2.7.2 con boquilla de 0,4 mm; en otra impresora cambian. Las placas son para una cama de 256 × 256 mm y abren en Bambu Studio, Orca y PrusaSlicer.
 
-**Antes de pedir el nailon hay que confirmar el largo de las pilas.** Aquí caben pilas 18500, de hasta 52,6 mm. Si son 18650, de 65 mm, el tubo, los módulos y los cubos cambian.
+**Antes de pedir el nailon hay que medir y pesar las pilas.** Caben tres 18650 sin tarjeta de protección, de hasta 65,5 mm de largo y 18,6 mm de ancho. Las que traen tarjeta miden cerca de 69 mm y no entran. Si al pesar todo el rover pasa de 900 g, hay que pedir el tubo de 3,2 mm, que baja 21 g y cambia también los módulos.
 
 ## En qué orden
 1. **La espuma.** Se compra un rodillo y se hacen las cinco pruebas de la guía. Si no pasa, no se imprime nada más.
@@ -16,9 +16,9 @@ Nada se ha impreso todavía. Los gramos y las horas salieron de cortar las placa
 | 1. Los tres panales | PETG | 60 | 4,0 |
 | 2. Las dos cáscaras del huevo | PETG | 16 | 1,4 |
 | 3. Llanta (**imprimir 2 veces**) | TPU 95A | 31 cada una | 5,7 cada una |
-| 4. Cola, tapón del interruptor, lengua, 2 bultos y 6 cojines de pila | TPU 95A | 22 | 3,1 |
+| 4. Cola, tapón del interruptor, lengua, 2 bultos y 6 cojines de pila | TPU 95A | 28 | 4,0 |
 
-Total: 77 g de PETG y 84 g de TPU.
+Total: 77 g de PETG y 90 g de TPU.
 
 ## Lo que se manda a imprimir en nailon (MJF)
 Está en `nailon`. El número del final del nombre dice cuántas se piden.
@@ -33,7 +33,7 @@ Está en `nailon`. El número del final del nombre dice cuántas se piden.
 | tapa_motor_x2 | 2 | Tapa de atrás del motor |
 | base_argolla_x1 y bloque_argolla_x1 | 1 de cada una | Argolla |
 
-Son 371,2 cm³, unos 390 g (371,2 × 1,05 g/cm³). A 0,30 USD por gramo da 117 USD (390 × 0,30), sin envío ni impuestos.
+Son 366,2 cm³, unos 385 g (366,2 × 1,05 g/cm³). A 0,30 USD por gramo da 115 USD (384,5 × 0,30), sin envío ni impuestos.
 
 Al pedirlo:
 - Primera opción, **PA11 por MJF**: rompe cuando se alarga entre 25 y 50 %. También puede servir PA12 por MJF, que rompe desde 9 %, porque aquí el golpe lo recibe la espuma. Conviene cotizar los dos.
@@ -44,11 +44,11 @@ Al pedirlo:
 ## Rover de prueba en PETG
 | Placa | Gramos | Horas |
 |---|---|---|
-| 6. Tubo | 268 | 18,9 |
-| 7. Dos módulos y piezas chicas | 171 | 16,6 |
+| 6. Tubo | 265 | 19,0 |
+| 7. Dos módulos y piezas chicas | 166 | 15,7 |
 | 8. Cubo de la rueda (**imprimir 2 veces**) | 54 cada una | 5,1 cada una |
 
-Total: 547 g con soportes. Con las placas 1, 2 y las probetas son 641 g de PETG: alcanza un rollo de 1 kg.
+Total: 539 g con soportes. Con las placas 1, 2 y las probetas son 633 g de PETG: alcanza un rollo de 1 kg.
 
 ## Ajustes
 - Las placas ya traen los ajustes por pieza. No cambies la posición: de ella depende por dónde se parten.
