@@ -74,7 +74,7 @@ function pintar(){const fs=P.sec==='riesgos'?P.riesgo:null,sel=P.pieza;for(const
   if(m.transparent!==op<1){m.transparent=op<1;m.needsUpdate=true}m.opacity=op;m.depthWrite=op===1;o.castShadow=op===1;o.renderOrder=op<1?1:0;
   m.emissive.set(sobre===id&&op===1?'#1f3d1a':visibles&&nuevas?.has(o.name)?'#2a2300':'#000')}
  pide()}
-const VISTA={entero:[-3.3,-4.6,1.9,0,0,-4,470],abrir:[-2.2,-5.4,2.3,-135,0,-10,900],despiece:[-1.7,-6.4,1.7,12,0,8,1780],corte:[.5,-7,1.3,0,0,0,470],rodar:[-3.6,-3.8,1.7,0,0,-6,570],caida:[-3,-4.6,1.9,0,0,-4,470],arranque:[-3.4,-4.2,2.1,0,0,-10,820],riesgos:[-3.3,-4.6,1.9,0,0,-4,520]};
+const VISTA={entero:[-3.3,-4.6,1.9,0,0,-4,470],abrir:[-2.2,-5.4,2.3,-135,0,-10,900],despiece:[-1.7,-6.4,1.7,12,0,8,1960],corte:[.5,-7,1.3,0,0,0,470],rodar:[-3.6,-3.8,1.7,0,0,-6,570],caida:[-3,-4.6,1.9,0,0,-4,470],arranque:[-3.4,-4.2,2.1,0,0,-10,820],riesgos:[-3.3,-4.6,1.9,0,0,-4,520]};
 let viaje=null;
 function camara(n,ya){const v=Array.isArray(n)?n:n==='armar'?ARMADO[P.paso.armar].cam:VISTA[n],d=new T.Vector3(v[0],v[1],v[2]).normalize(),as=Math.min(1,C.aspect/1.25),a=new T.Vector3(v[3],v[4],v[5]),p=a.clone().add(d.multiplyScalar(v[6]/as**.9));if(ya||quieto){offP.set(0,0,0);viaje=null;C.position.copy(p);O.target.copy(a);O.update();pide();return}viaje={p0:C.position.clone(),a0:O.target.clone(),p,a,t:0};pide()}
 async function poner(m){const campo=['caida','rodar','arranque'].includes(m);modo=m;offP.set(0,0,0);document.querySelector('.stage').classList.toggle('cielo',campo);document.querySelector('.stage').classList.toggle('claro',!campo&&m!=='entero');O.maxPolarAngle=campo?1.52:Math.PI;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
