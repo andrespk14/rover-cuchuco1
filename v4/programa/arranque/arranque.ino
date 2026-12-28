@@ -1,4 +1,4 @@
-/* Rover CUCHUCO 1, version 4. Borrador para que Alejandro lo una con la telemetria y el video.
+/* Rover CUCHUCO 1, version 4. Borrador. Falta unirlo con la telemetria y el video.
    Placa: "AI Thinker ESP32-CAM". Librerias: Adafruit BMP280 y TinyGPSPlus.
    Pines (sin tarjeta microSD): 13 y 12 motor del lado de la bateria, 2 y 4 motor del lado de los sensores, 15 SDA, 14 SCL, 3 llega el GPS.
    El rover anda con la cola atras. Andando, el lado de los sensores queda a su derecha y el de la bateria a su izquierda.
@@ -131,6 +131,6 @@ void loop() {
   if (rover.e != antes) { antes = rover.e; memoria.putUChar("estado", rover.e); }
   if (rover.e == RODANDO && t - tGuarda > 5000) { tGuarda = t; memoria.putUInt("rodo", t - rover.inicio); }
   web.handleClient();
-  // Aqui va el envio de telemetria de Alejandro: L.a, L.alt, bmp.readTemperature(), gps.location
+  // Aqui va el envio de telemetria: L.a, L.alt, bmp.readTemperature(), gps.location
   delay(5);
 }
